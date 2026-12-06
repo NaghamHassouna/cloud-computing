@@ -1,0 +1,81 @@
+/* 1. Colors and sizes in one place */
+:root {
+  --brand: #16425b;
+  --brand-light: #e7eff4;
+  --ink: #1b2733;
+  --muted: #5f6f7d;
+  --line: #dde4ea;
+  --bg: #f4f7f9;
+  --card: #ffffff;
+  --ok: #1e7b4f;
+  --warn: #a35c00;
+  --bad: #b3261e;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(16, 40, 60, .06), 0 4px 16px rgba(16, 40, 60, .06);
+}
+
+/* 2. Base */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--bg);
+}
+h1 { font-size: 24px; margin: 0 0 6px; }
+.muted { color: var(--muted); margin: 0 0 18px; }
+
+/* 3. Top bar */
+.topbar {
+  background: var(--brand);
+  color: #fff;
+  padding: 14px 18px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.logo {
+  display: grid; place-items: center;
+  width: 32px; height: 32px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .15);
+}
+
+/* 4. Page and cards */
+.page { max-width: 560px; margin: 0 auto; padding: 20px 16px 32px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+/* 5. Feature list */
+.features { list-style: none; padding: 0; margin: 0 0 22px; }
+.features li {
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: var(--brand-light);
+}
+.features strong { color: var(--brand); }
+
+/* 6. Buttons */
+.btn {
+  display: inline-block;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { background: #0f3347; }
+.btn-block { display: block; width: 100%; }
+
+.footer-note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; }
