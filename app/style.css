@@ -1,17 +1,20 @@
 /* 1. Colors and sizes in one place */
 :root {
-  --brand: #16425b;
-  --brand-light: #e7eff4;
+  --brand: #01458e;
+  --brand-dark: #013466;
+  --brand-light: #e8eff8;
+  --gold: #c1ab45;
+  --crimson: #9e293c;
   --ink: #1b2733;
   --muted: #5f6f7d;
   --line: #dde4ea;
-  --bg: #f4f7f9;
+  --bg: #f5f7fa;
   --card: #ffffff;
   --ok: #1e7b4f;
   --warn: #a35c00;
-  --bad: #b3261e;
+  --bad: #9e293c;
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(16, 40, 60, .06), 0 4px 16px rgba(16, 40, 60, .06);
+  --shadow: 0 1px 2px rgba(1, 40, 90, .06), 0 4px 16px rgba(1, 40, 90, .07);
 }
 
 /* 2. Base */
@@ -32,6 +35,8 @@ h1 { font-size: 24px; margin: 0 0 6px; }
   background: var(--brand);
   color: #fff;
   padding: 14px 18px;
+  border-bottom: 4px solid var(--gold);
+  box-shadow: 0 2px 0 var(--crimson);
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
 .logo {
@@ -58,6 +63,7 @@ h1 { font-size: 24px; margin: 0 0 6px; }
   margin-bottom: 8px;
   border-radius: 10px;
   background: var(--brand-light);
+  border-inline-start: 4px solid var(--gold);
 }
 .features strong { color: var(--brand); }
 
@@ -75,7 +81,7 @@ h1 { font-size: 24px; margin: 0 0 6px; }
   cursor: pointer;
 }
 .btn-primary { background: var(--brand); color: #fff; }
-.btn-primary:hover { background: #0f3347; }
+.btn-primary:hover { background: var(--brand-dark); }
 .btn-block { display: block; width: 100%; }
 
 .footer-note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; }
