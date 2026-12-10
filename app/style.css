@@ -85,3 +85,46 @@ h1 { font-size: 24px; margin: 0 0 6px; }
 .btn-block { display: block; width: 100%; }
 
 .footer-note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; }
+
+
+/* 7. Forms */
+h2 { font-size: 19px; margin: 0 0 12px; }
+.card + .card { margin-top: 16px; }
+label { display: block; font-weight: 500; margin: 14px 0 6px; }
+input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+input:focus { outline: 3px solid var(--brand-light); border-color: var(--brand); }
+form .btn { margin-top: 20px; }
+.btn:disabled { opacity: .6; cursor: wait; }
+.message { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; font-weight: 500; }
+.message.success { background: #e6f4ec; color: var(--ok); }
+.message.error, .error { background: #f8e9ec; color: var(--bad); }
+
+/* 8. Activity list */
+.activity-list { list-style: none; padding: 0; margin: 0; }
+.activity { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.activity:last-child { border-bottom: 0; }
+.activity-title { font-weight: 700; }
+.activity-meta { color: var(--muted); font-size: 14px; }
+.chip {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid currentColor;
+}
+.chip-draft { color: var(--muted); }
+.chip-submitted { color: var(--warn); }
+.chip-approved { color: var(--ok); }
+.chip-returned { color: var(--bad); }
+.error { padding: 10px 12px; border-radius: 10px; }
