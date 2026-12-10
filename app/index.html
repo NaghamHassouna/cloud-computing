@@ -19,20 +19,35 @@
   </header>
 
   <main class="page">
-    <section class="card welcome">
-      <h1>أهلاً بك</h1>
-      <p class="muted">منصة سحابية لتسجيل الأنشطة الميدانية ومراجعتها في مكان واحد، وتعمل حتى مع ضعف الإنترنت.</p>
+    <section class="card">
+      <h1>نشاط جديد</h1>
+      <p class="muted">سجّل النشاط الميداني، وسيُحفظ مباشرة في السحابة.</p>
 
-      <ul class="features">
-        <li><strong>الحضور والمواصلات</strong> تُسجَّل من الجوال مباشرة</li>
-        <li><strong>صور الأنشطة</strong> تُضغط وتُحفظ مع النشاط</li>
-        <li><strong>المراجعة</strong> في صفحة واحدة لكل نشاط</li>
+      <form id="activityForm">
+        <label for="title">اسم النشاط</label>
+        <input id="title" name="title" maxlength="120" required placeholder="مثال: جلسة دعم نفسي للأطفال">
+
+        <label for="date">التاريخ</label>
+        <input id="date" name="date" type="date" required>
+
+        <label for="location">المكان</label>
+        <input id="location" name="location" maxlength="120" required placeholder="مثال: مركز إيواء - خانيونس">
+
+        <button class="btn btn-primary btn-block" type="submit" id="saveBtn">حفظ النشاط</button>
+        <p id="message" class="message" hidden></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>الأنشطة</h2>
+      <ul id="activityList" class="activity-list">
+        <li class="muted">جارٍ التحميل…</li>
       </ul>
-
-      <a class="btn btn-primary btn-block" href="#">تسجيل الدخول</a>
     </section>
 
     <p class="footer-note">نسخة تجريبية · Microsoft Azure</p>
   </main>
+
+  <script src="/app.js"></script>
 </body>
 </html>
