@@ -1,47 +1,39 @@
 const { app } = require('@azure/functions');
-const { CosmosClient } = require('@azure/cosmos');
 const crypto = require('crypto');
+const { getContainer } = require('../lib/db');
+const { getUser, notSignedIn, forbidden } = require('../lib/auth');
 
-// Connect to Cosmos DB once and reuse the connection for every request
-let containerPromise = null;
-
-function getContainer() {
-  if (!containerPromise) {
-    containerPromise = (async () => {
-      const client = new CosmosClient(process.env.COSMOS_CONNECTION);
-      const { database } = await client.databases.createIfNotExists({ id: 'fieldops' });
-      const { container } = await database.containers.createIfNotExists({
-        id: 'activities',
-        partitionKey: { paths: ['/id'] }
-      });
-      return container;
-    })();
-    // If connecting fails, try again on the next request
-    containerPromise.catch(() => { containerPromise = null; });
-  }
-  return containerPromise;
-}
-
-// GET /api/activities : list all activities, newest first
+// GET /api/activities : field staff see their team's activities, coordinators and the manager see all
 app.http('listActivities', {
   methods: ['GET'],
   authLevel: 'anonymous',
   route: 'api/activities',
-  handler: async () => {
-    const container = await getContainer();
-    const { resources } = await container.items
-      .query('SELECT c.id, c.title, c.date, c.location, c.status FROM c ORDER BY c.date DESC')
-      .fetchAll();
+  handler: async (request) => {
+    const user = await getUser(request);
+    if (!user) return notSignedIn;
+    if (!user.role) return forbidden;
+
+    const fields = 'c.id, c.title, c.date, c.location, c.status, c.team, c.createdByName';
+    const query = user.role === 'staff'
+      ? { query: `SELECT ${fields} FROM c WHERE c.team = @team ORDER BY c.date DESC`, parameters: [{ name: '@team', value: user.team }] }
+      : { query: `SELECT ${fields} FROM c ORDER BY c.date DESC` };
+
+    const container = await getContainer('activities');
+    const { resources } = await container.items.query(query).fetchAll();
     return { status: 200, jsonBody: resources };
   }
 });
 
-// POST /api/activities : create a new activity
+// POST /api/activities : field staff create an activity for their team
 app.http('createActivity', {
   methods: ['POST'],
   authLevel: 'anonymous',
   route: 'api/activities',
   handler: async (request) => {
+    const user = await getUser(request);
+    if (!user) return notSignedIn;
+    if (user.role !== 'staff') return forbidden;
+
     let body;
     try {
       body = await request.json();
@@ -67,10 +59,13 @@ app.http('createActivity', {
       date,
       location,
       status: 'draft',
+      team: user.team,
+      createdBy: user.email,
+      createdByName: user.name,
       createdAt: new Date().toISOString()
     };
 
-    const container = await getContainer();
+    const container = await getContainer('activities');
     await container.items.create(activity);
     return { status: 201, jsonBody: activity };
   }
