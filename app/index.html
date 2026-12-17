@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#01458e">
-  <title>متابعة العمليات الميدانية</title>
+  <title>متابعة العمليات الميدانية · SYF</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
@@ -13,37 +13,101 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <img class="logo" src="/logo-header.png" alt="شعار SYF">
+      <img class="logo" src="/logo.png" alt="شعار SYF">
       <span>Save Youth Future Society</span>
+    </div>
+    <div id="userBox" class="user-box" hidden>
+      <span id="userName"></span>
+      <span id="userRole" class="role-badge"></span>
+      <a href="/.auth/logout?post_logout_redirect_uri=/" class="logout">خروج</a>
     </div>
   </header>
 
   <main class="page">
-    <section class="card">
-      <h1>نشاط جديد</h1>
-      <p class="muted">سجّل النشاط الميداني، وسيُحفظ مباشرة في السحابة.</p>
+    <p id="loading" class="muted">جارٍ التحميل…</p>
 
-      <form id="activityForm">
-        <label for="title">اسم النشاط</label>
-        <input id="title" name="title" maxlength="120" required placeholder="مثال: جلسة دعم نفسي للأطفال">
-
-        <label for="date">التاريخ</label>
-        <input id="date" name="date" type="date" required>
-
-        <label for="location">المكان</label>
-        <input id="location" name="location" maxlength="120" required placeholder="مثال: مركز إيواء - خانيونس">
-
-        <button class="btn btn-primary btn-block" type="submit" id="saveBtn">حفظ النشاط</button>
-        <p id="message" class="message" hidden></p>
-      </form>
-    </section>
-
-    <section class="card">
-      <h2>الأنشطة</h2>
-      <ul id="activityList" class="activity-list">
-        <li class="muted">جارٍ التحميل…</li>
+    <!-- 1. Not signed in -->
+    <section id="loginView" class="card" hidden>
+      <h1>أهلاً بك</h1>
+      <p class="muted">منصة سحابية لتسجيل الأنشطة الميدانية ومراجعتها في مكان واحد، وتعمل حتى مع ضعف الإنترنت.</p>
+      <ul class="features">
+        <li><strong>الأنشطة والحضور</strong> تُسجَّل من الجوال مباشرة</li>
+        <li><strong>صور الأنشطة</strong> تُضغط وتُحفظ مع النشاط</li>
+        <li><strong>المراجعة والاعتماد</strong> في صفحة واحدة</li>
       </ul>
+      <a class="btn btn-primary btn-block" href="/.auth/login/google?post_login_redirect_uri=/">تسجيل الدخول بحساب Google</a>
     </section>
+
+    <!-- 2. Signed in, but not added by the manager yet -->
+    <section id="pendingView" class="card" hidden>
+      <h1>بانتظار الصلاحية</h1>
+      <p>سجّلت الدخول بالحساب <strong id="pendingEmail"></strong>، لكنه غير مضاف بعد.</p>
+      <p class="muted">أرسل هذا البريد لمديرة المشروع لتضيفك، ثم أعد فتح الصفحة.</p>
+    </section>
+
+    <!-- 3. The app -->
+    <div id="appView" hidden>
+      <nav id="tabs" class="tabs" hidden>
+        <button type="button" class="tab active" data-tab="activitiesTab">الأنشطة</button>
+        <button type="button" class="tab" data-tab="usersTab">الموظفون</button>
+      </nav>
+
+      <div id="activitiesTab" class="tab-panel">
+        <section id="formCard" class="card" hidden>
+          <h1>نشاط جديد</h1>
+          <p class="muted">سجّل النشاط الميداني، وسيُحفظ مباشرة في السحابة.</p>
+          <form id="activityForm">
+            <label for="title">اسم النشاط</label>
+            <input id="title" name="title" maxlength="120" required placeholder="مثال: جلسة توعية بمخاطر الذخائر">
+            <label for="date">التاريخ</label>
+            <input id="date" name="date" type="date" required>
+            <label for="location">المكان</label>
+            <input id="location" name="location" maxlength="120" required placeholder="مثال: مركز إيواء - خانيونس">
+            <button class="btn btn-primary btn-block" type="submit" id="saveBtn">حفظ النشاط</button>
+            <p id="message" class="message" hidden></p>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2 id="listTitle">الأنشطة</h2>
+          <ul id="activityList" class="activity-list">
+            <li class="muted">جارٍ التحميل…</li>
+          </ul>
+        </section>
+      </div>
+
+      <div id="usersTab" class="tab-panel" hidden>
+        <section id="userFormCard" class="card" hidden>
+          <h1>إضافة موظف</h1>
+          <p class="muted">أضف البريد الذي يسجّل به الموظف الدخول (Gmail).</p>
+          <form id="userForm">
+            <label for="uEmail">البريد الإلكتروني</label>
+            <input id="uEmail" type="email" maxlength="120" required dir="ltr" placeholder="name@gmail.com">
+            <label for="uName">الاسم</label>
+            <input id="uName" maxlength="80" required>
+            <label for="uRole">الدور</label>
+            <select id="uRole">
+              <option value="staff">موظف ميداني</option>
+              <option value="coordinator">منسق المشروع</option>
+              <option value="manager">مديرة المشروع</option>
+            </select>
+            <div id="teamField">
+              <label for="uTeam">الفرقة</label>
+              <select id="uTeam"></select>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" id="userSaveBtn">حفظ</button>
+            <p id="userMessage" class="message" hidden></p>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>الموظفون</h2>
+          <ul id="userList" class="activity-list">
+            <li class="muted">جارٍ التحميل…</li>
+          </ul>
+        </section>
+      </div>
+    </div>
 
     <p class="footer-note">نسخة تجريبية · Microsoft Azure</p>
   </main>
