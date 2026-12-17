@@ -40,11 +40,13 @@ h1 { font-size: 24px; margin: 0 0 6px; }
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
 .logo {
-  display: grid; place-items: center;
-  width: 32px; height: 32px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, .15);
+  width: 40px; height: 40px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #fff;
+  object-fit: contain;
 }
+.brand small { font-weight: 500; opacity: .85; }
 
 /* 4. Page and cards */
 .page { max-width: 560px; margin: 0 auto; padding: 20px 16px 32px; }
