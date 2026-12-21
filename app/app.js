@@ -1,9 +1,11 @@
 // Arabic names shown on screen
 const STATUS = { draft: 'مسودة', submitted: 'بانتظار المراجعة', reviewed: 'راجعه المنسق', approved: 'معتمد', returned: 'مُرجَع' };
-const ROLE = { staff: 'موظف ميداني', coordinator: 'منسق المشروع', manager: 'مديرة المشروع' };
+const ROLE = { staff: 'ميسّر جلسات', coordinator: 'منسق المشروع', manager: 'مديرة المشروع' };
+const TYPE = { session: 'Formal session', rapid: 'Rapid session', training: 'تدريب' };
 
 const $ = (id) => document.getElementById(id);
 let me = null;
+let editingId = null; // id of the activity being edited, or null for a new one
 
 // Make text safe before putting it in the page (stops XSS)
 function safe(text) {
@@ -74,44 +76,135 @@ async function start() {
 }
 
 // ---------- 2. Activities ----------
+let activities = [];
+
 async function loadActivities() {
   const list = $('activityList');
   try {
-    const activities = await api('/api/activities');
+    activities = await api('/api/activities');
     if (activities.length === 0) {
       list.innerHTML = '<li class="muted">لا توجد أنشطة بعد.</li>';
       return;
     }
-    list.innerHTML = activities.map((a) => `
+    list.innerHTML = activities.map((a) => {
+      const total = (a.female || 0) + (a.male || 0);
+      const canChange = me.role === 'staff' && (a.status === 'draft' || a.status === 'returned');
+      return `
       <li class="activity">
+        <div class="activity-head">
+          <span class="type-chip">${TYPE[a.type] || 'نشاط'}</span>
+          <span class="chip chip-${safe(a.status)}">${STATUS[a.status] || safe(a.status)}</span>
+        </div>
         <div class="activity-title">${safe(a.title)}</div>
-        <div class="activity-meta">${safe(a.date)} · ${safe(a.location)}${a.team ? ' · الفرقة ' + safe(a.team) : ''}${me.role !== 'staff' && a.createdByName ? ' · ' + safe(a.createdByName) : ''}</div>
-        <span class="chip chip-${safe(a.status)}">${STATUS[a.status] || safe(a.status)}</span>
-      </li>`).join('');
+        <div class="activity-meta">${safe(a.date)} · ${safe(a.location)}${a.place ? ' · ' + safe(a.place) : ''}${a.team ? ' · الفرقة ' + safe(a.team) : ''}${me.role !== 'staff' && a.createdByName ? ' · ' + safe(a.createdByName) : ''}</div>
+        <div class="activity-meta">الحضور: ${total} (إناث ${a.female || 0}، ذكور ${a.male || 0}، أطفال ${a.children || 0})</div>
+        ${canChange ? `<div class="row-actions">
+          <button type="button" class="btn-link" data-edit="${safe(a.id)}">تعديل</button>
+          ${a.status === 'draft' ? `<button type="button" class="btn-link danger" data-delete="${safe(a.id)}">حذف</button>` : ''}
+        </div>` : ''}
+        ${me.role === 'manager' ? `<div class="row-actions"><button type="button" class="btn-link danger" data-delete="${safe(a.id)}">حذف</button></div>` : ''}
+      </li>`;
+    }).join('');
   } catch (error) {
     list.innerHTML = '<li class="error">تعذّر تحميل الأنشطة.</li>';
   }
 }
 
+// Read the form into one object
+function readForm() {
+  const form = $('activityForm');
+  return {
+    type: form.type.value,
+    title: form.title.value.trim(),
+    date: form.date.value,
+    location: form.location.value.trim(),
+    place: form.type.value === 'rapid' ? '' : form.place.value.trim(),
+    female: Number(form.female.value || 0),
+    male: Number(form.male.value || 0),
+    children: Number(form.children.value || 0),
+    notes: form.notes.value.trim()
+  };
+}
+
+// Show the total and hide the place field for Rapid sessions
+function refreshForm() {
+  const form = $('activityForm');
+  $('total').textContent = Number(form.female.value || 0) + Number(form.male.value || 0);
+  $('placeField').hidden = form.type.value === 'rapid';
+}
+
+function resetForm() {
+  const form = $('activityForm');
+  form.reset();
+  form.date.value = new Date().toISOString().slice(0, 10);
+  editingId = null;
+  $('formTitle').textContent = 'نشاط جديد';
+  $('saveBtn').textContent = 'حفظ النشاط';
+  $('cancelEdit').hidden = true;
+  refreshForm();
+}
+
+// Put an activity into the form so it can be edited
+function startEdit(activity) {
+  const form = $('activityForm');
+  editingId = activity.id;
+  for (const key of ['type', 'title', 'date', 'location', 'place', 'female', 'male', 'children', 'notes']) {
+    form[key].value = activity[key] == null ? '' : activity[key];
+  }
+  $('formTitle').textContent = 'تعديل النشاط';
+  $('saveBtn').textContent = 'حفظ التعديل';
+  $('cancelEdit').hidden = false;
+  refreshForm();
+  $('formCard').scrollIntoView({ behavior: 'smooth' });
+}
+
 function setupActivityForm() {
   const form = $('activityForm');
-  form.date.value = new Date().toISOString().slice(0, 10);
+  resetForm();
+  form.addEventListener('input', refreshForm);
+  $('cancelEdit').addEventListener('click', resetForm);
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const data = readForm();
+    if (data.children > data.female + data.male) {
+      showMessage($('message'), 'عدد الأطفال لا يمكن أن يكون أكبر من المجموع.', 'error');
+      return;
+    }
     $('saveBtn').disabled = true;
     try {
-      await api('/api/activities', {
-        method: 'POST',
-        body: JSON.stringify({ title: form.title.value.trim(), date: form.date.value, location: form.location.value.trim() })
-      });
-      showMessage($('message'), 'تم حفظ النشاط في السحابة ✓', 'success');
-      form.reset();
-      form.date.value = new Date().toISOString().slice(0, 10);
+      if (editingId) {
+        await api('/api/activities/' + encodeURIComponent(editingId), { method: 'PUT', body: JSON.stringify(data) });
+        showMessage($('message'), 'تم حفظ التعديل ✓', 'success');
+      } else {
+        await api('/api/activities', { method: 'POST', body: JSON.stringify(data) });
+        showMessage($('message'), 'تم حفظ النشاط في السحابة ✓', 'success');
+      }
+      resetForm();
       loadActivities();
     } catch (error) {
       showMessage($('message'), 'لم يتم الحفظ: ' + error.message, 'error');
     } finally {
       $('saveBtn').disabled = false;
+    }
+  });
+
+  // One listener for the edit and delete buttons in the list
+  $('activityList').addEventListener('click', async (event) => {
+    const editButton = event.target.closest('button[data-edit]');
+    const deleteButton = event.target.closest('button[data-delete]');
+    if (editButton) {
+      const activity = activities.find((a) => a.id === editButton.dataset.edit);
+      if (activity) startEdit(activity);
+    }
+    if (deleteButton) {
+      if (!confirm('حذف هذا النشاط نهائياً؟')) return;
+      try {
+        await api('/api/activities/' + encodeURIComponent(deleteButton.dataset.delete), { method: 'DELETE' });
+        loadActivities();
+      } catch (error) {
+        alert('لم يتم الحذف: ' + error.message);
+      }
     }
   });
 }
