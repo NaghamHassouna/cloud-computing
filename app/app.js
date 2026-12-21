@@ -1,5 +1,6 @@
 // Arabic names shown on screen
-const STATUS = { draft: 'مسودة', submitted: 'بانتظار المراجعة', reviewed: 'راجعه المنسق', approved: 'معتمد', returned: 'مُرجَع' };
+const STATUS = { draft: 'مسودة', submitted: 'بانتظار مراجعة المنسق', reviewed: 'بانتظار اعتماد المديرة', approved: 'معتمد', returned: 'مُرجَع للتعديل' };
+const ACTION = { created: 'أنشأ النشاط', edited: 'عدّل النشاط', submit: 'أرسله للمراجعة', review: 'راجعه', approve: 'اعتمده', return: 'أرجعه للتعديل' };
 const ROLE = { staff: 'ميسّر جلسات', coordinator: 'منسق المشروع', manager: 'مديرة المشروع' };
 const TYPE = { session: 'Formal session', rapid: 'Rapid session', training: 'تدريب' };
 
@@ -69,6 +70,7 @@ async function start() {
   $('userFormCard').hidden = me.role !== 'manager';
   $('listTitle').textContent = me.role === 'staff' ? 'أنشطة الفرقة ' + me.team : 'كل الأنشطة';
 
+  $('statusFilter').addEventListener('change', renderActivities);
   setupActivityForm();
   setupUserForm();
   setupTabs();
@@ -82,32 +84,70 @@ async function loadActivities() {
   const list = $('activityList');
   try {
     activities = await api('/api/activities');
-    if (activities.length === 0) {
-      list.innerHTML = '<li class="muted">لا توجد أنشطة بعد.</li>';
-      return;
-    }
-    list.innerHTML = activities.map((a) => {
-      const total = (a.female || 0) + (a.male || 0);
-      const canChange = me.role === 'staff' && (a.status === 'draft' || a.status === 'returned');
-      return `
-      <li class="activity">
-        <div class="activity-head">
-          <span class="type-chip">${TYPE[a.type] || 'نشاط'}</span>
-          <span class="chip chip-${safe(a.status)}">${STATUS[a.status] || safe(a.status)}</span>
-        </div>
-        <div class="activity-title">${safe(a.title)}</div>
-        <div class="activity-meta">${safe(a.date)} · ${safe(a.location)}${a.place ? ' · ' + safe(a.place) : ''}${a.team ? ' · الفرقة ' + safe(a.team) : ''}${me.role !== 'staff' && a.createdByName ? ' · ' + safe(a.createdByName) : ''}</div>
-        <div class="activity-meta">الحضور: ${total} (إناث ${a.female || 0}، ذكور ${a.male || 0}، أطفال ${a.children || 0})</div>
-        ${canChange ? `<div class="row-actions">
-          <button type="button" class="btn-link" data-edit="${safe(a.id)}">تعديل</button>
-          ${a.status === 'draft' ? `<button type="button" class="btn-link danger" data-delete="${safe(a.id)}">حذف</button>` : ''}
-        </div>` : ''}
-        ${me.role === 'manager' ? `<div class="row-actions"><button type="button" class="btn-link danger" data-delete="${safe(a.id)}">حذف</button></div>` : ''}
-      </li>`;
-    }).join('');
+    renderActivities();
   } catch (error) {
     list.innerHTML = '<li class="error">تعذّر تحميل الأنشطة.</li>';
   }
+}
+
+// Buttons for the next step this person may take on this activity
+function stepButtons(a) {
+  const buttons = [];
+  if (me.role === 'staff' && (a.status === 'draft' || a.status === 'returned')) {
+    buttons.push(`<button type="button" class="btn-link" data-edit="${safe(a.id)}">تعديل</button>`);
+    buttons.push(`<button type="button" class="btn-small" data-action="submit" data-id="${safe(a.id)}">إرسال للمراجعة</button>`);
+    if (a.status === 'draft') buttons.push(`<button type="button" class="btn-link danger" data-delete="${safe(a.id)}">حذف</button>`);
+  }
+  if (me.role === 'coordinator' && a.status === 'submitted') {
+    buttons.push(`<button type="button" class="btn-small" data-action="review" data-id="${safe(a.id)}">مراجعة ✓</button>`);
+    buttons.push(`<button type="button" class="btn-link danger" data-action="return" data-id="${safe(a.id)}">إرجاع للتعديل</button>`);
+  }
+  if (me.role === 'manager') {
+    if (a.status === 'reviewed') buttons.push(`<button type="button" class="btn-small" data-action="approve" data-id="${safe(a.id)}">اعتماد ✓</button>`);
+    if (a.status === 'submitted' || a.status === 'reviewed') buttons.push(`<button type="button" class="btn-link danger" data-action="return" data-id="${safe(a.id)}">إرجاع للتعديل</button>`);
+    buttons.push(`<button type="button" class="btn-link danger" data-delete="${safe(a.id)}">حذف</button>`);
+  }
+  return buttons.length ? `<div class="row-actions">${buttons.join('')}</div>` : '';
+}
+
+// Who did what, and when
+function historyList(a) {
+  const items = (a.history || []).map((h) => `
+    <li>${safe(new Date(h.at).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' }))} · ${safe(h.by)}: ${ACTION[h.action] || safe(h.action)}${h.note ? ' («' + safe(h.note) + '»)' : ''}</li>`).join('');
+  return items ? `<details class="history"><summary>السجل (${(a.history || []).length})</summary><ol>${items}</ol></details>` : '';
+}
+
+function renderActivities() {
+  const list = $('activityList');
+  const filter = $('statusFilter').value;
+  const shown = filter ? activities.filter((a) => a.status === filter) : activities;
+
+  // Show how many activities are in each status, so reviewers see what waits for them
+  for (const option of $('statusFilter').options) {
+    const count = option.value ? activities.filter((a) => a.status === option.value).length : activities.length;
+    option.textContent = (option.value ? STATUS[option.value] : 'كل الحالات') + ' (' + count + ')';
+  }
+
+  if (shown.length === 0) {
+    list.innerHTML = '<li class="muted">لا توجد أنشطة هنا.</li>';
+    return;
+  }
+  list.innerHTML = shown.map((a) => {
+    const total = (a.female || 0) + (a.male || 0);
+    return `
+    <li class="activity">
+      <div class="activity-head">
+        <span class="type-chip">${TYPE[a.type] || 'نشاط'}</span>
+        <span class="chip chip-${safe(a.status)}">${STATUS[a.status] || safe(a.status)}</span>
+      </div>
+      <div class="activity-title">${safe(a.title)}</div>
+      <div class="activity-meta">${safe(a.date)} · ${safe(a.location)}${a.place ? ' · ' + safe(a.place) : ''}${a.team ? ' · الفرقة ' + safe(a.team) : ''}${me.role !== 'staff' && a.createdByName ? ' · ' + safe(a.createdByName) : ''}</div>
+      <div class="activity-meta">الحضور: ${total} (إناث ${a.female || 0}، ذكور ${a.male || 0}، أطفال ${a.children || 0})</div>
+      ${a.status === 'returned' && a.reviewNote ? `<div class="review-note">ملاحظة المراجعة: ${safe(a.reviewNote)}</div>` : ''}
+      ${stepButtons(a)}
+      ${historyList(a)}
+    </li>`;
+  }).join('');
 }
 
 // Read the form into one object
@@ -148,10 +188,10 @@ function resetForm() {
 function startEdit(activity) {
   const form = $('activityForm');
   editingId = activity.id;
-    for (const key of ['type', 'title', 'date', 'location', 'place', 'female', 'male', 'children', 'notes']) {
+  for (const key of ['type', 'title', 'date', 'location', 'place', 'female', 'male', 'children', 'notes']) {
     form[key].value = activity[key] == null ? '' : activity[key];
   }
-    // Activities saved before types existed open as a formal session with zero counts
+  // Activities saved before types existed open as a formal session with zero counts
   if (!form.type.value) form.type.value = 'session';
   for (const key of ['female', 'male', 'children']) if (form[key].value === '') form[key].value = 0;
   $('formTitle').textContent = 'تعديل النشاط';
@@ -192,13 +232,31 @@ function setupActivityForm() {
     }
   });
 
-  // One listener for the edit and delete buttons in the list
+  // One listener for the edit, review and delete buttons in the list
   $('activityList').addEventListener('click', async (event) => {
     const editButton = event.target.closest('button[data-edit]');
     const deleteButton = event.target.closest('button[data-delete]');
     if (editButton) {
       const activity = activities.find((a) => a.id === editButton.dataset.edit);
       if (activity) startEdit(activity);
+    }
+    const actionButton = event.target.closest('button[data-action]');
+    if (actionButton) {
+      const action = actionButton.dataset.action;
+      let note = '';
+      if (action === 'return') {
+        note = prompt('اكتب سبب الإرجاع، ليعرف الميسّر ماذا يعدّل:');
+        if (note === null) return;
+        if (!note.trim()) { alert('سبب الإرجاع مطلوب.'); return; }
+      }
+      actionButton.disabled = true;
+      try {
+        await api('/api/activities/' + encodeURIComponent(actionButton.dataset.id) + '/action', { method: 'POST', body: JSON.stringify({ action, note }) });
+        loadActivities();
+      } catch (error) {
+        alert('لم يتم: ' + error.message);
+        actionButton.disabled = false;
+      }
     }
     if (deleteButton) {
       if (!confirm('حذف هذا النشاط نهائياً؟')) return;
