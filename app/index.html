@@ -54,16 +54,38 @@
 
       <div id="activitiesTab" class="tab-panel">
         <section id="formCard" class="card" hidden>
-          <h1>نشاط جديد</h1>
+          <h1 id="formTitle">نشاط جديد</h1>
           <p class="muted">سجّل النشاط الميداني، وسيُحفظ مباشرة في السحابة.</p>
           <form id="activityForm">
-            <label for="title">اسم النشاط</label>
+            <label for="type">نوع النشاط</label>
+            <select id="type" name="type">
+              <option value="session">Formal session (جلسة رسمية)</option>
+              <option value="rapid">جلسة سريعة (Rapid)</option>
+              <option value="training">تدريب للموظفين</option>
+            </select>
+            <label for="title">عنوان النشاط</label>
             <input id="title" name="title" maxlength="120" required placeholder="مثال: جلسة توعية بمخاطر الذخائر">
             <label for="date">التاريخ</label>
             <input id="date" name="date" type="date" required>
-            <label for="location">المكان</label>
-            <input id="location" name="location" maxlength="120" required placeholder="مثال: مركز إيواء - خانيونس">
+            <label for="location">المنطقة</label>
+            <input id="location" name="location" maxlength="120" required placeholder="مثال: خانيونس">
+            <div id="placeField">
+              <label for="place">اسم الجهة أو النقطة التعليمية</label>
+              <input id="place" name="place" maxlength="120" placeholder="مثال: مدرسة ... / مركز إيواء ...">
+            </div>
+            <fieldset class="counts">
+              <legend>عدد الحضور</legend>
+              <div class="count-grid">
+                <label>إناث<input id="female" name="female" type="number" min="0" max="5000" inputmode="numeric" value="0"></label>
+                <label>ذكور<input id="male" name="male" type="number" min="0" max="5000" inputmode="numeric" value="0"></label>
+                <label>منهم أطفال<input id="children" name="children" type="number" min="0" max="5000" inputmode="numeric" value="0"></label>
+              </div>
+              <p class="total">المجموع: <strong id="total">0</strong></p>
+            </fieldset>
+            <label for="notes">ملاحظات (اختياري)</label>
+            <textarea id="notes" name="notes" maxlength="1000" rows="3"></textarea>
             <button class="btn btn-primary btn-block" type="submit" id="saveBtn">حفظ النشاط</button>
+            <button class="btn btn-secondary btn-block" type="button" id="cancelEdit" hidden>إلغاء التعديل</button>
             <p id="message" class="message" hidden></p>
           </form>
         </section>
@@ -78,8 +100,8 @@
 
       <div id="usersTab" class="tab-panel" hidden>
         <section id="userFormCard" class="card" hidden>
-          <h1>إضافة موظف</h1>
-          <p class="muted">أضف البريد الذي يسجّل به الموظف الدخول (Gmail).</p>
+          <h1>إضافة ميسّر أو منسق</h1>
+          <p class="muted">أضف البريد الذي يسجّل به الشخص الدخول (Gmail).</p>
           <form id="userForm">
             <label for="uEmail">البريد الإلكتروني</label>
             <input id="uEmail" type="email" maxlength="120" required dir="ltr" placeholder="name@gmail.com">
@@ -87,7 +109,7 @@
             <input id="uName" maxlength="80" required>
             <label for="uRole">الدور</label>
             <select id="uRole">
-              <option value="staff">موظف ميداني</option>
+              <option value="staff">ميسّر جلسات</option>
               <option value="coordinator">منسق المشروع</option>
               <option value="manager">مديرة المشروع</option>
             </select>
