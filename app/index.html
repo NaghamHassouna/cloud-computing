@@ -91,7 +91,17 @@
         </section>
 
         <section class="card">
-          <h2 id="listTitle">الأنشطة</h2>
+          <div class="list-head">
+            <h2 id="listTitle">الأنشطة</h2>
+            <select id="statusFilter" aria-label="تصفية حسب الحالة">
+              <option value="">كل الحالات</option>
+              <option value="draft">مسودة</option>
+              <option value="submitted">بانتظار مراجعة المنسق</option>
+              <option value="reviewed">بانتظار اعتماد المديرة</option>
+              <option value="approved">معتمد</option>
+              <option value="returned">مُرجَع للتعديل</option>
+            </select>
+          </div>
           <ul id="activityList" class="activity-list">
             <li class="muted">جارٍ التحميل…</li>
           </ul>
