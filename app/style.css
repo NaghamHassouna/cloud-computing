@@ -192,3 +192,16 @@ textarea {
 .row-actions { display: flex; gap: 4px; margin-top: 4px; }
 .row-actions .btn-link { color: var(--brand); font-weight: 500; }
 .row-actions .btn-link.danger { color: var(--bad); }
+
+/* 11. Review workflow */
+.list-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.list-head h2 { margin: 0; }
+.list-head select { width: auto; min-height: 40px; padding: 6px 10px; }
+.btn-small { min-height: 36px; padding: 6px 14px; font: inherit; font-size: 14px; font-weight: 700; color: #fff; background: var(--brand); border: 0; border-radius: 10px; cursor: pointer; }
+.btn-small:disabled { opacity: .6; cursor: wait; }
+.row-actions { align-items: center; flex-wrap: wrap; }
+.review-note { margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: #f8e9ec; color: var(--bad); font-size: 14px; }
+.history { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.history summary { cursor: pointer; }
+.history ol { margin: 6px 0 0; padding-inline-start: 20px; }
+.chip-reviewed { color: var(--brand); }
