@@ -148,9 +148,12 @@ function resetForm() {
 function startEdit(activity) {
   const form = $('activityForm');
   editingId = activity.id;
-  for (const key of ['type', 'title', 'date', 'location', 'place', 'female', 'male', 'children', 'notes']) {
+    for (const key of ['type', 'title', 'date', 'location', 'place', 'female', 'male', 'children', 'notes']) {
     form[key].value = activity[key] == null ? '' : activity[key];
   }
+    // Activities saved before types existed open as a formal session with zero counts
+  if (!form.type.value) form.type.value = 'session';
+  for (const key of ['female', 'male', 'children']) if (form[key].value === '') form[key].value = 0;
   $('formTitle').textContent = 'تعديل النشاط';
   $('saveBtn').textContent = 'حفظ التعديل';
   $('cancelEdit').hidden = false;
