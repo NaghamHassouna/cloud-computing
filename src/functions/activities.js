@@ -60,7 +60,7 @@ app.http('listActivities', {
     if (!user) return notSignedIn;
     if (!user.role) return forbidden;
 
-    const fields = 'c.id, c.type, c.title, c.date, c.location, c.place, c.female, c.male, c.children, c.status, c.team, c.createdByName';
+        const fields = 'c.id, c.type, c.title, c.date, c.location, c.place, c.female, c.male, c.children, c.status, c.team, c.createdByName, c.reviewNote, c.history';
     const query = user.role === 'staff'
       ? { query: `SELECT ${fields} FROM c WHERE c.team = @team ORDER BY c.date DESC`, parameters: [{ name: '@team', value: user.team }] }
       : { query: `SELECT ${fields} FROM c ORDER BY c.date DESC` };
