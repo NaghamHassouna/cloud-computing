@@ -49,7 +49,8 @@
     <div id="appView" hidden>
       <nav id="tabs" class="tabs" hidden>
         <button type="button" class="tab active" data-tab="activitiesTab">الأنشطة</button>
-        <button type="button" class="tab" data-tab="usersTab">الموظفون</button>
+        <button type="button" class="tab" data-tab="transportTab">المواصلات</button>
+        <button type="button" class="tab" data-tab="usersTab" id="usersTabBtn">الموظفون</button>
       </nav>
 
       <div id="activitiesTab" class="tab-panel">
@@ -107,7 +108,34 @@
           </ul>
         </section>
       </div>
+      <div id="transportTab" class="tab-panel" hidden>
+        <section class="card">
+          <div class="list-head">
+            <h1 id="tTitle">كشف المواصلات الشهري</h1>
+            <input id="tMonth" type="month" aria-label="الشهر">
+          </div>
+          <p id="tIntro" class="muted">سجّل كل حركة للعمل الميداني، والمجموع يُحسب تلقائياً.</p>
 
+          <div id="tSheet"></div>
+
+          <form id="tripForm" hidden>
+            <h2>إضافة رحلة</h2>
+            <label for="tDate">التاريخ</label>
+            <input id="tDate" type="date" required>
+            <label for="tRoute">من – إلى</label>
+            <input id="tRoute" maxlength="120" required placeholder="مثال: دير البلح – خانيونس">
+            <label for="tPurpose">الغرض من الحركة</label>
+            <input id="tPurpose" maxlength="200" required placeholder="مثال: جلسة توعية في مدرسة الأمل">
+            <div class="count-grid time-grid">
+              <label>وقت الذهاب<input id="tDeparture" type="time" required></label>
+              <label>وقت العودة<input id="tReturn" type="time" required></label>
+              <label>التكلفة ($)<input id="tCost" type="number" min="0" max="500" step="0.25" inputmode="decimal" required></label>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" id="tripSaveBtn">إضافة الرحلة</button>
+          </form>
+          <p id="tMessage" class="message" hidden></p>
+        </section>
+      </div>
       <div id="usersTab" class="tab-panel" hidden>
         <section id="userFormCard" class="card" hidden>
           <h1>إضافة ميسّر أو منسق</h1>
@@ -145,5 +173,6 @@
   </main>
 
   <script src="/app.js"></script>
+  <script src="/transport.js"></script>
 </body>
 </html>
