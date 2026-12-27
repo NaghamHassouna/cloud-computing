@@ -7,7 +7,8 @@ function getDatabase() {
   if (!dbPromise) {
     dbPromise = (async () => {
       const client = new CosmosClient(process.env.COSMOS_CONNECTION);
-      const { database } = await client.databases.createIfNotExists({ id: 'fieldops' });
+      // 400 RU/s shared by every container in the database (inside the free tier of 1000 RU/s)
+      const { database } = await client.databases.createIfNotExists({ id: 'fieldops', throughput: 400 });
       return database;
     })();
     dbPromise.catch(() => { dbPromise = null; });
