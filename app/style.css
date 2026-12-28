@@ -205,3 +205,17 @@ textarea {
 .history summary { cursor: pointer; }
 .history ol { margin: 6px 0 0; padding-inline-start: 20px; }
 .chip-reviewed { color: var(--brand); }
+
+/* 12. Transport sheet */
+.list-head input[type="month"] { width: auto; min-height: 40px; padding: 6px 10px; }
+.time-grid { grid-template-columns: 1fr 1fr; margin-top: 6px; margin-bottom: 14px; }
+.time-grid label:last-child { grid-column: span 2; }
+.trip-table td:nth-child(2) { white-space: nowrap; }
+.table-wrap { overflow-x: auto; margin: 10px 0; }
+.trip-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.trip-table th { background: var(--brand); color: #fff; font-weight: 600; padding: 8px 6px; }
+.trip-table td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: center; vertical-align: top; }
+.trip-table small { color: var(--muted); }
+.trip-table tfoot td { background: #f3eed6; font-weight: 700; border-bottom: 0; }
+.row-actions a.btn-link { color: var(--brand); text-decoration: none; font-size: 14px; }
+#tripForm { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
