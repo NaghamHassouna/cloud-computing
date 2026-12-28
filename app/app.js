@@ -68,6 +68,7 @@ async function start() {
   $('formCard').hidden = me.role !== 'staff';
   $('tabs').hidden = false;
   $('usersTabBtn').hidden = me.role === 'staff';
+  $('reportTabBtn').hidden = me.role === 'staff';
   $('userFormCard').hidden = me.role !== 'manager';
   $('listTitle').textContent = me.role === 'staff' ? 'أنشطة الفرقة ' + me.team : 'كل الأنشطة';
 
