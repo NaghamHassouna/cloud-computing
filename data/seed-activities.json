@@ -1,0 +1,1920 @@
+[
+ {
+  "id": "ed412b1a-770d-28ef-a1cd-446d1b86cbc3",
+  "type": "session",
+  "title": "جلسة توعية بمخلفات الحرب",
+  "date": "2026-12-16",
+  "location": "رفح - المواصي",
+  "place": "نقطة تعليمية - المواصي",
+  "female": 19,
+  "male": 12,
+  "children": 9,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "reviewed",
+  "reviewNote": "",
+  "team": 1,
+  "createdBy": "team1.facilitator@example.org",
+  "createdByName": "ريم الأسطل",
+  "createdAt": "2026-12-16T09:27:00.000Z",
+  "updatedAt": "2026-12-16T16:54:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-16T09:27:00.000Z",
+    "by": "ريم الأسطل",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-16T14:46:00.000Z",
+    "by": "ريم الأسطل",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-16T16:54:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   }
+  ]
+ },
+ {
+  "id": "26f9f308-5bad-6d2b-f42b-bb71901d1bc8",
+  "type": "training",
+  "title": "تدريب على جمع البيانات الميدانية",
+  "date": "2026-12-15",
+  "location": "المغازي",
+  "place": "مقر الجمعية - دير البلح",
+  "female": 8,
+  "male": 5,
+  "children": 0,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "submitted",
+  "reviewNote": "",
+  "team": 2,
+  "createdBy": "team2.facilitator@example.org",
+  "createdByName": "حسن البنا",
+  "createdAt": "2026-12-15T09:29:00.000Z",
+  "updatedAt": "2026-12-15T14:23:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-15T09:29:00.000Z",
+    "by": "حسن البنا",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-15T14:23:00.000Z",
+    "by": "حسن البنا",
+    "role": "staff",
+    "action": "submit"
+   }
+  ]
+ },
+ {
+  "id": "40b2d23c-ce68-23ca-5c21-285445c877b8",
+  "type": "rapid",
+  "title": "توعية سريعة عند نقطة المياه",
+  "date": "2026-12-06",
+  "location": "رفح - المواصي",
+  "place": "",
+  "female": 6,
+  "male": 28,
+  "children": 19,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 3,
+  "createdBy": "team3.facilitator@example.org",
+  "createdByName": "نادر النجار",
+  "createdAt": "2026-12-06T09:59:00.000Z",
+  "updatedAt": "2026-12-06T18:18:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-06T09:59:00.000Z",
+    "by": "نادر النجار",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-06T14:46:00.000Z",
+    "by": "نادر النجار",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-06T16:54:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-06T18:18:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "7b42ea40-d10d-72d1-b0c7-dc2cbedab497",
+  "type": "rapid",
+  "title": "توعية سريعة في السوق",
+  "date": "2026-12-03",
+  "location": "البريج",
+  "place": "",
+  "female": 26,
+  "male": 11,
+  "children": 1,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "reviewed",
+  "reviewNote": "",
+  "team": 4,
+  "createdBy": "team4.facilitator@example.org",
+  "createdByName": "وسيم نصار",
+  "createdAt": "2026-12-03T09:21:00.000Z",
+  "updatedAt": "2026-12-03T16:20:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-03T09:21:00.000Z",
+    "by": "وسيم نصار",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-03T14:14:00.000Z",
+    "by": "وسيم نصار",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-03T16:20:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   }
+  ]
+ },
+ {
+  "id": "c1612ae6-7412-3302-cd0e-2f1636e40097",
+  "type": "rapid",
+  "title": "توعية سريعة عند نقطة المياه",
+  "date": "2026-12-12",
+  "location": "الزوايدة",
+  "place": "",
+  "female": 12,
+  "male": 26,
+  "children": 21,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 5,
+  "createdBy": "team5.facilitator@example.org",
+  "createdByName": "يوسف قاسم",
+  "createdAt": "2026-12-12T09:02:00.000Z",
+  "updatedAt": "2026-12-12T18:06:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-12T09:02:00.000Z",
+    "by": "يوسف قاسم",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-12T14:03:00.000Z",
+    "by": "يوسف قاسم",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-12T16:39:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-12T18:06:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "741967d7-46a9-efa5-c2e4-8ff9fe5e6405",
+  "type": "session",
+  "title": "جلسة توعية للأطفال بالرسم",
+  "date": "2026-12-05",
+  "location": "المغازي",
+  "place": "نقطة تعليمية - البلوك C",
+  "female": 15,
+  "male": 13,
+  "children": 5,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "draft",
+  "reviewNote": "",
+  "team": 6,
+  "createdBy": "team6.facilitator@example.org",
+  "createdByName": "هالة أحمد",
+  "createdAt": "2026-12-05T09:33:00.000Z",
+  "updatedAt": "2026-12-05T09:33:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-05T09:33:00.000Z",
+    "by": "هالة أحمد",
+    "role": "staff",
+    "action": "created"
+   }
+  ]
+ },
+ {
+  "id": "de418b36-18d2-f3b2-7f46-3615e3399549",
+  "type": "session",
+  "title": "جلسة توعية للأطفال بالرسم",
+  "date": "2026-12-16",
+  "location": "دير البلح",
+  "place": "مدرسة الأمل",
+  "female": 11,
+  "male": 11,
+  "children": 1,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "reviewed",
+  "reviewNote": "",
+  "team": 7,
+  "createdBy": "team7.facilitator@example.org",
+  "createdByName": "دعاء نصار",
+  "createdAt": "2026-12-16T09:58:00.000Z",
+  "updatedAt": "2026-12-16T16:19:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-16T09:58:00.000Z",
+    "by": "دعاء نصار",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-16T14:49:00.000Z",
+    "by": "دعاء نصار",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-16T16:19:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   }
+  ]
+ },
+ {
+  "id": "64815247-3a44-4afc-2b44-a8dab4b55e02",
+  "type": "session",
+  "title": "جلسة توعية بمخاطر الذخائر",
+  "date": "2026-12-21",
+  "location": "رفح - المواصي",
+  "place": "مخيم المواصي",
+  "female": 8,
+  "male": 18,
+  "children": 19,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 8,
+  "createdBy": "team8.facilitator@example.org",
+  "createdByName": "رنا أحمد",
+  "createdAt": "2026-12-21T09:17:00.000Z",
+  "updatedAt": "2026-12-21T18:14:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-21T09:17:00.000Z",
+    "by": "رنا أحمد",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-21T14:33:00.000Z",
+    "by": "رنا أحمد",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-21T16:19:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-21T18:14:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "18ae8a86-bcb1-9076-fff5-c3712f766e6a",
+  "type": "rapid",
+  "title": "توعية سريعة في السوق",
+  "date": "2026-12-26",
+  "location": "المغازي",
+  "place": "",
+  "female": 34,
+  "male": 12,
+  "children": 25,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "reviewed",
+  "reviewNote": "",
+  "team": 9,
+  "createdBy": "team9.facilitator@example.org",
+  "createdByName": "هبة الحلو",
+  "createdAt": "2026-12-26T09:34:00.000Z",
+  "updatedAt": "2026-12-26T16:22:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-26T09:34:00.000Z",
+    "by": "هبة الحلو",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-26T14:35:00.000Z",
+    "by": "هبة الحلو",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-26T16:22:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   }
+  ]
+ },
+ {
+  "id": "26b191a9-e1fd-a71c-369a-0fcfe2fb96cf",
+  "type": "session",
+  "title": "جلسة توعية للأمهات",
+  "date": "2026-12-17",
+  "location": "خانيونس",
+  "place": "مركز إيواء - المواصي",
+  "female": 21,
+  "male": 22,
+  "children": 23,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "returned",
+  "reviewNote": "أضف اسم المعلم القريب",
+  "team": 10,
+  "createdBy": "team10.facilitator@example.org",
+  "createdByName": "خالد عودة",
+  "createdAt": "2026-12-17T09:53:00.000Z",
+  "updatedAt": "2026-12-17T16:07:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-17T09:53:00.000Z",
+    "by": "خالد عودة",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-17T14:33:00.000Z",
+    "by": "خالد عودة",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-17T16:07:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "return",
+    "note": "أضف اسم المعلم القريب"
+   }
+  ]
+ },
+ {
+  "id": "32cb8886-1319-13ab-6b80-e5340110a18d",
+  "type": "session",
+  "title": "جلسة توعية للأمهات",
+  "date": "2026-12-14",
+  "location": "دير البلح",
+  "place": "مركز إيواء البركة",
+  "female": 10,
+  "male": 23,
+  "children": 10,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "reviewed",
+  "reviewNote": "",
+  "team": 11,
+  "createdBy": "team11.facilitator@example.org",
+  "createdByName": "لينا نصار",
+  "createdAt": "2026-12-14T09:58:00.000Z",
+  "updatedAt": "2026-12-14T16:30:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-14T09:58:00.000Z",
+    "by": "لينا نصار",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-14T14:04:00.000Z",
+    "by": "لينا نصار",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-14T16:30:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   }
+  ]
+ },
+ {
+  "id": "c057523b-9e13-1c53-e47c-549662f191eb",
+  "type": "rapid",
+  "title": "توعية سريعة في طابور المساعدات",
+  "date": "2026-12-20",
+  "location": "خانيونس",
+  "place": "",
+  "female": 28,
+  "male": 30,
+  "children": 4,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "submitted",
+  "reviewNote": "",
+  "team": 12,
+  "createdBy": "team12.facilitator@example.org",
+  "createdByName": "رنا الخطيب",
+  "createdAt": "2026-12-20T09:49:00.000Z",
+  "updatedAt": "2026-12-20T14:34:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-20T09:49:00.000Z",
+    "by": "رنا الخطيب",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-20T14:34:00.000Z",
+    "by": "رنا الخطيب",
+    "role": "staff",
+    "action": "submit"
+   }
+  ]
+ },
+ {
+  "id": "64c46d38-19b6-9933-a3ee-54ead314b071",
+  "type": "session",
+  "title": "جلسة توعية للأمهات",
+  "date": "2026-12-01",
+  "location": "الزوايدة",
+  "place": "مركز إيواء - البحر",
+  "female": 28,
+  "male": 6,
+  "children": 24,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "submitted",
+  "reviewNote": "",
+  "team": 13,
+  "createdBy": "team13.facilitator@example.org",
+  "createdByName": "طارق النجار",
+  "createdAt": "2026-12-01T09:08:00.000Z",
+  "updatedAt": "2026-12-01T14:45:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T09:08:00.000Z",
+    "by": "طارق النجار",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-01T14:45:00.000Z",
+    "by": "طارق النجار",
+    "role": "staff",
+    "action": "submit"
+   }
+  ]
+ },
+ {
+  "id": "cebfc2a4-fc09-bdac-05d2-2034ea6db91a",
+  "type": "training",
+  "title": "تدريب على الإسعافات الأولية النفسية",
+  "date": "2026-12-21",
+  "location": "البريج",
+  "place": "مقر الجمعية - دير البلح",
+  "female": 5,
+  "male": 9,
+  "children": 0,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "reviewed",
+  "reviewNote": "",
+  "team": 14,
+  "createdBy": "team14.facilitator@example.org",
+  "createdByName": "فادي الخطيب",
+  "createdAt": "2026-12-21T09:51:00.000Z",
+  "updatedAt": "2026-12-21T16:12:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-21T09:51:00.000Z",
+    "by": "فادي الخطيب",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-21T14:38:00.000Z",
+    "by": "فادي الخطيب",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-21T16:12:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   }
+  ]
+ },
+ {
+  "id": "29df8aa9-68fe-efb4-4ee2-f6f2f4b76825",
+  "type": "rapid",
+  "title": "توعية سريعة في الشارع",
+  "date": "2026-12-22",
+  "location": "دير البلح",
+  "place": "",
+  "female": 35,
+  "male": 8,
+  "children": 8,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 15,
+  "createdBy": "team15.facilitator@example.org",
+  "createdByName": "منى أحمد",
+  "createdAt": "2026-12-22T09:59:00.000Z",
+  "updatedAt": "2026-12-22T18:38:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-22T09:59:00.000Z",
+    "by": "منى أحمد",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-22T14:48:00.000Z",
+    "by": "منى أحمد",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-22T16:26:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-22T18:38:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "114a2628-cb5f-d36a-4c91-08b388002f51",
+  "type": "rapid",
+  "title": "توعية سريعة في السوق",
+  "date": "2026-12-12",
+  "location": "رفح - المواصي",
+  "place": "",
+  "female": 10,
+  "male": 19,
+  "children": 12,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "draft",
+  "reviewNote": "",
+  "team": 1,
+  "createdBy": "team1.facilitator@example.org",
+  "createdByName": "آية سالم",
+  "createdAt": "2026-12-12T09:23:00.000Z",
+  "updatedAt": "2026-12-12T09:23:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-12T09:23:00.000Z",
+    "by": "آية سالم",
+    "role": "staff",
+    "action": "created"
+   }
+  ]
+ },
+ {
+  "id": "9c35b577-e386-6dbf-31ab-49ecfb5d91a5",
+  "type": "rapid",
+  "title": "توعية سريعة في الشارع",
+  "date": "2026-12-23",
+  "location": "الزوايدة",
+  "place": "",
+  "female": 26,
+  "male": 10,
+  "children": 4,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "submitted",
+  "reviewNote": "",
+  "team": 2,
+  "createdBy": "team2.facilitator@example.org",
+  "createdByName": "محمد نصار",
+  "createdAt": "2026-12-23T09:49:00.000Z",
+  "updatedAt": "2026-12-23T14:26:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-23T09:49:00.000Z",
+    "by": "محمد نصار",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-23T14:26:00.000Z",
+    "by": "محمد نصار",
+    "role": "staff",
+    "action": "submit"
+   }
+  ]
+ },
+ {
+  "id": "6c330498-908f-5f6b-c703-b649dd20cba1",
+  "type": "session",
+  "title": "جلسة توعية للأطفال بالرسم",
+  "date": "2026-12-17",
+  "location": "المغازي",
+  "place": "نقطة تعليمية - البلوك C",
+  "female": 7,
+  "male": 30,
+  "children": 6,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 3,
+  "createdBy": "team3.facilitator@example.org",
+  "createdByName": "نادر النجار",
+  "createdAt": "2026-12-17T09:53:00.000Z",
+  "updatedAt": "2026-12-17T18:32:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-17T09:53:00.000Z",
+    "by": "نادر النجار",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-17T14:19:00.000Z",
+    "by": "نادر النجار",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-17T16:13:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-17T18:32:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "4ab04c71-8e1a-1d35-faf4-52aa3abb82f6",
+  "type": "session",
+  "title": "جلسة توعية للأمهات",
+  "date": "2026-12-26",
+  "location": "دير البلح",
+  "place": "نقطة تعليمية - حي البصة",
+  "female": 32,
+  "male": 29,
+  "children": 24,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "submitted",
+  "reviewNote": "",
+  "team": 4,
+  "createdBy": "team4.facilitator@example.org",
+  "createdByName": "رنا الحلو",
+  "createdAt": "2026-12-26T09:23:00.000Z",
+  "updatedAt": "2026-12-26T14:55:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-26T09:23:00.000Z",
+    "by": "رنا الحلو",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-26T14:55:00.000Z",
+    "by": "رنا الحلو",
+    "role": "staff",
+    "action": "submit"
+   }
+  ]
+ },
+ {
+  "id": "49290ebf-3b6a-e158-3450-e5cceb37412d",
+  "type": "training",
+  "title": "تدريب على الإسعافات الأولية النفسية",
+  "date": "2026-12-06",
+  "location": "دير البلح",
+  "place": "مقر الجمعية - دير البلح",
+  "female": 6,
+  "male": 10,
+  "children": 0,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "submitted",
+  "reviewNote": "",
+  "team": 5,
+  "createdBy": "team5.facilitator@example.org",
+  "createdByName": "يوسف قاسم",
+  "createdAt": "2026-12-06T09:14:00.000Z",
+  "updatedAt": "2026-12-06T14:12:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-06T09:14:00.000Z",
+    "by": "يوسف قاسم",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-06T14:12:00.000Z",
+    "by": "يوسف قاسم",
+    "role": "staff",
+    "action": "submit"
+   }
+  ]
+ },
+ {
+  "id": "a258b275-2bf5-81da-cedd-afa218616586",
+  "type": "session",
+  "title": "جلسة تعريف بالأجسام المشبوهة",
+  "date": "2026-12-16",
+  "location": "رفح - المواصي",
+  "place": "مخيم المواصي",
+  "female": 21,
+  "male": 11,
+  "children": 2,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "draft",
+  "reviewNote": "",
+  "team": 6,
+  "createdBy": "team6.facilitator@example.org",
+  "createdByName": "هالة أحمد",
+  "createdAt": "2026-12-16T09:52:00.000Z",
+  "updatedAt": "2026-12-16T09:52:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-16T09:52:00.000Z",
+    "by": "هالة أحمد",
+    "role": "staff",
+    "action": "created"
+   }
+  ]
+ },
+ {
+  "id": "e5f1b396-6be4-374b-f1a7-9aa105b99256",
+  "type": "training",
+  "title": "تدريب على جمع البيانات الميدانية",
+  "date": "2026-12-06",
+  "location": "البريج",
+  "place": "مقر الجمعية - دير البلح",
+  "female": 6,
+  "male": 8,
+  "children": 0,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 7,
+  "createdBy": "team7.facilitator@example.org",
+  "createdByName": "فادي عودة",
+  "createdAt": "2026-12-06T09:03:00.000Z",
+  "updatedAt": "2026-12-06T18:12:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-06T09:03:00.000Z",
+    "by": "فادي عودة",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-06T14:40:00.000Z",
+    "by": "فادي عودة",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-06T16:24:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-06T18:12:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "85bd56d8-ea65-1a95-e80f-e708f99a2f4b",
+  "type": "session",
+  "title": "جلسة توعية بمخلفات الحرب",
+  "date": "2026-12-01",
+  "location": "خانيونس",
+  "place": "مركز إيواء - المواصي",
+  "female": 32,
+  "male": 29,
+  "children": 0,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 8,
+  "createdBy": "team8.facilitator@example.org",
+  "createdByName": "يوسف البنا",
+  "createdAt": "2026-12-01T09:11:00.000Z",
+  "updatedAt": "2026-12-01T18:41:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T09:11:00.000Z",
+    "by": "يوسف البنا",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-01T14:13:00.000Z",
+    "by": "يوسف البنا",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-01T16:33:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-01T18:41:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "3278c4c2-c1b1-97d3-2c4d-6698cf4aaf94",
+  "type": "session",
+  "title": "جلسة توعية بمخاطر الذخائر",
+  "date": "2026-12-06",
+  "location": "المغازي",
+  "place": "نقطة تعليمية - البلوك C",
+  "female": 24,
+  "male": 15,
+  "children": 10,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "returned",
+  "reviewNote": "التاريخ غير مطابق لخطة الأسبوع",
+  "team": 9,
+  "createdBy": "team9.facilitator@example.org",
+  "createdByName": "رنا الأسطل",
+  "createdAt": "2026-12-06T09:53:00.000Z",
+  "updatedAt": "2026-12-06T16:13:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-06T09:53:00.000Z",
+    "by": "رنا الأسطل",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-06T14:31:00.000Z",
+    "by": "رنا الأسطل",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-06T16:13:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "return",
+    "note": "التاريخ غير مطابق لخطة الأسبوع"
+   }
+  ]
+ },
+ {
+  "id": "5dd7f0b8-156a-5d51-c8a1-f374d6b7ecac",
+  "type": "session",
+  "title": "جلسة توعية للأمهات",
+  "date": "2026-12-08",
+  "location": "المغازي",
+  "place": "مدرسة المغازي",
+  "female": 27,
+  "male": 7,
+  "children": 19,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "submitted",
+  "reviewNote": "",
+  "team": 10,
+  "createdBy": "team10.facilitator@example.org",
+  "createdByName": "خالد عودة",
+  "createdAt": "2026-12-08T09:14:00.000Z",
+  "updatedAt": "2026-12-08T14:52:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-08T09:14:00.000Z",
+    "by": "خالد عودة",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-08T14:52:00.000Z",
+    "by": "خالد عودة",
+    "role": "staff",
+    "action": "submit"
+   }
+  ]
+ },
+ {
+  "id": "001954d7-fc56-c99e-88b9-94ef6b8ddecf",
+  "type": "rapid",
+  "title": "توعية سريعة في طابور المساعدات",
+  "date": "2026-12-24",
+  "location": "المغازي",
+  "place": "",
+  "female": 16,
+  "male": 5,
+  "children": 1,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 11,
+  "createdBy": "team11.facilitator@example.org",
+  "createdByName": "كريم العمري",
+  "createdAt": "2026-12-24T09:06:00.000Z",
+  "updatedAt": "2026-12-24T18:39:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-24T09:06:00.000Z",
+    "by": "كريم العمري",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-24T14:19:00.000Z",
+    "by": "كريم العمري",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-24T16:10:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-24T18:39:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "3ba9da80-5cba-50ca-c38f-94f79c7df14d",
+  "type": "training",
+  "title": "تدريب الميسّرين على أدوات التوعية",
+  "date": "2026-12-08",
+  "location": "رفح - المواصي",
+  "place": "مقر الجمعية - دير البلح",
+  "female": 4,
+  "male": 10,
+  "children": 0,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 12,
+  "createdBy": "team12.facilitator@example.org",
+  "createdByName": "رنا أحمد",
+  "createdAt": "2026-12-08T09:47:00.000Z",
+  "updatedAt": "2026-12-08T18:17:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-08T09:47:00.000Z",
+    "by": "رنا أحمد",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-08T14:44:00.000Z",
+    "by": "رنا أحمد",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-08T16:55:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-08T18:17:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "4e1f2e1d-b022-0c8f-8c08-31c3e55738f0",
+  "type": "rapid",
+  "title": "توعية سريعة في طابور المساعدات",
+  "date": "2026-12-22",
+  "location": "النصيرات",
+  "place": "",
+  "female": 19,
+  "male": 20,
+  "children": 6,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "submitted",
+  "reviewNote": "",
+  "team": 13,
+  "createdBy": "team13.facilitator@example.org",
+  "createdByName": "طارق النجار",
+  "createdAt": "2026-12-22T09:27:00.000Z",
+  "updatedAt": "2026-12-22T14:10:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-22T09:27:00.000Z",
+    "by": "طارق النجار",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-22T14:10:00.000Z",
+    "by": "طارق النجار",
+    "role": "staff",
+    "action": "submit"
+   }
+  ]
+ },
+ {
+  "id": "e281d48f-b247-21eb-c203-4b09237968b0",
+  "type": "session",
+  "title": "جلسة توعية بمخلفات الحرب",
+  "date": "2026-12-03",
+  "location": "خانيونس",
+  "place": "مركز إيواء - المواصي",
+  "female": 18,
+  "male": 21,
+  "children": 21,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "returned",
+  "reviewNote": "يرجى توضيح عدد الأطفال",
+  "team": 14,
+  "createdBy": "team14.facilitator@example.org",
+  "createdByName": "هبة البنا",
+  "createdAt": "2026-12-03T09:22:00.000Z",
+  "updatedAt": "2026-12-03T16:45:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-03T09:22:00.000Z",
+    "by": "هبة البنا",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-03T14:16:00.000Z",
+    "by": "هبة البنا",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-03T16:45:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "return",
+    "note": "يرجى توضيح عدد الأطفال"
+   }
+  ]
+ },
+ {
+  "id": "b6d03a9a-fe65-adab-5674-6d527e5f4dab",
+  "type": "rapid",
+  "title": "توعية سريعة عند نقطة المياه",
+  "date": "2026-12-03",
+  "location": "النصيرات",
+  "place": "",
+  "female": 26,
+  "male": 12,
+  "children": 23,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "returned",
+  "reviewNote": "يرجى توضيح عدد الأطفال",
+  "team": 15,
+  "createdBy": "team15.facilitator@example.org",
+  "createdByName": "منى أحمد",
+  "createdAt": "2026-12-03T09:02:00.000Z",
+  "updatedAt": "2026-12-03T16:07:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-03T09:02:00.000Z",
+    "by": "منى أحمد",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-03T14:44:00.000Z",
+    "by": "منى أحمد",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-03T16:07:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "return",
+    "note": "يرجى توضيح عدد الأطفال"
+   }
+  ]
+ },
+ {
+  "id": "4c77ec98-b7c4-cdd6-a67a-814ac56fc7f9",
+  "type": "rapid",
+  "title": "توعية سريعة عند نقطة المياه",
+  "date": "2026-12-08",
+  "location": "الزوايدة",
+  "place": "",
+  "female": 32,
+  "male": 8,
+  "children": 24,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 1,
+  "createdBy": "team1.facilitator@example.org",
+  "createdByName": "آية سالم",
+  "createdAt": "2026-12-08T09:17:00.000Z",
+  "updatedAt": "2026-12-08T18:26:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-08T09:17:00.000Z",
+    "by": "آية سالم",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-08T14:03:00.000Z",
+    "by": "آية سالم",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-08T16:21:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-08T18:26:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "1b7451a4-9bb5-d2e6-6919-4b0751a21b53",
+  "type": "session",
+  "title": "جلسة توعية للأمهات",
+  "date": "2026-12-01",
+  "location": "النصيرات",
+  "place": "مركز إيواء - السوق",
+  "female": 25,
+  "male": 10,
+  "children": 21,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 2,
+  "createdBy": "team2.facilitator@example.org",
+  "createdByName": "حسن البنا",
+  "createdAt": "2026-12-01T09:45:00.000Z",
+  "updatedAt": "2026-12-01T18:58:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T09:45:00.000Z",
+    "by": "حسن البنا",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-01T14:41:00.000Z",
+    "by": "حسن البنا",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-01T16:39:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-01T18:58:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "d672d882-fd63-ab2b-8b69-8bda6dd291e1",
+  "type": "rapid",
+  "title": "توعية سريعة في السوق",
+  "date": "2026-12-01",
+  "location": "خانيونس",
+  "place": "",
+  "female": 35,
+  "male": 29,
+  "children": 20,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "reviewed",
+  "reviewNote": "",
+  "team": 3,
+  "createdBy": "team3.facilitator@example.org",
+  "createdByName": "نادر النجار",
+  "createdAt": "2026-12-01T09:25:00.000Z",
+  "updatedAt": "2026-12-01T16:12:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T09:25:00.000Z",
+    "by": "نادر النجار",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-01T14:54:00.000Z",
+    "by": "نادر النجار",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-01T16:12:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   }
+  ]
+ },
+ {
+  "id": "a365bac7-0376-2e1e-89f0-38bde17cc3b4",
+  "type": "rapid",
+  "title": "توعية سريعة في طابور المساعدات",
+  "date": "2026-12-24",
+  "location": "خانيونس",
+  "place": "",
+  "female": 8,
+  "male": 13,
+  "children": 6,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "draft",
+  "reviewNote": "",
+  "team": 4,
+  "createdBy": "team4.facilitator@example.org",
+  "createdByName": "رنا الحلو",
+  "createdAt": "2026-12-24T09:00:00.000Z",
+  "updatedAt": "2026-12-24T09:00:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-24T09:00:00.000Z",
+    "by": "رنا الحلو",
+    "role": "staff",
+    "action": "created"
+   }
+  ]
+ },
+ {
+  "id": "742fd435-33a4-568d-1547-a6766e971d41",
+  "type": "session",
+  "title": "جلسة توعية للأمهات",
+  "date": "2026-12-05",
+  "location": "المغازي",
+  "place": "نقطة تعليمية - البلوك C",
+  "female": 29,
+  "male": 12,
+  "children": 10,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 5,
+  "createdBy": "team5.facilitator@example.org",
+  "createdByName": "آية الحلو",
+  "createdAt": "2026-12-05T09:09:00.000Z",
+  "updatedAt": "2026-12-05T18:16:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-05T09:09:00.000Z",
+    "by": "آية الحلو",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-05T14:49:00.000Z",
+    "by": "آية الحلو",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-05T16:44:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-05T18:16:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "ecf18578-c77c-35bb-a8ab-0b96cda7ccb2",
+  "type": "rapid",
+  "title": "توعية سريعة في الشارع",
+  "date": "2026-12-22",
+  "location": "النصيرات",
+  "place": "",
+  "female": 25,
+  "male": 8,
+  "children": 0,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "reviewed",
+  "reviewNote": "",
+  "team": 6,
+  "createdBy": "team6.facilitator@example.org",
+  "createdByName": "هالة أحمد",
+  "createdAt": "2026-12-22T09:45:00.000Z",
+  "updatedAt": "2026-12-22T16:40:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-22T09:45:00.000Z",
+    "by": "هالة أحمد",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-22T14:16:00.000Z",
+    "by": "هالة أحمد",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-22T16:40:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   }
+  ]
+ },
+ {
+  "id": "f4e8fa05-ddb5-bc5a-13d1-2472b6ea8c44",
+  "type": "rapid",
+  "title": "توعية سريعة في السوق",
+  "date": "2026-12-23",
+  "location": "خانيونس",
+  "place": "",
+  "female": 28,
+  "male": 30,
+  "children": 22,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 7,
+  "createdBy": "team7.facilitator@example.org",
+  "createdByName": "فادي عودة",
+  "createdAt": "2026-12-23T09:06:00.000Z",
+  "updatedAt": "2026-12-23T18:40:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-23T09:06:00.000Z",
+    "by": "فادي عودة",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-23T14:22:00.000Z",
+    "by": "فادي عودة",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-23T16:58:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-23T18:40:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "66fdc01b-7f83-9f25-22a5-a59ea84db191",
+  "type": "session",
+  "title": "جلسة توعية بمخلفات الحرب",
+  "date": "2026-12-19",
+  "location": "البريج",
+  "place": "مدرسة البريج الإعدادية",
+  "female": 29,
+  "male": 8,
+  "children": 0,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 8,
+  "createdBy": "team8.facilitator@example.org",
+  "createdByName": "رنا أحمد",
+  "createdAt": "2026-12-19T09:44:00.000Z",
+  "updatedAt": "2026-12-19T18:05:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-19T09:44:00.000Z",
+    "by": "رنا أحمد",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-19T14:18:00.000Z",
+    "by": "رنا أحمد",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-19T16:46:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-19T18:05:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "fe3d73a2-ea51-f415-285c-be31ae9b6747",
+  "type": "session",
+  "title": "جلسة توعية للأطفال بالرسم",
+  "date": "2026-12-02",
+  "location": "الزوايدة",
+  "place": "مدرسة الزوايدة",
+  "female": 29,
+  "male": 8,
+  "children": 21,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 9,
+  "createdBy": "team9.facilitator@example.org",
+  "createdByName": "رنا الأسطل",
+  "createdAt": "2026-12-02T09:31:00.000Z",
+  "updatedAt": "2026-12-02T18:31:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-02T09:31:00.000Z",
+    "by": "رنا الأسطل",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-02T14:19:00.000Z",
+    "by": "رنا الأسطل",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-02T16:16:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-02T18:31:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "aa327863-fda9-ea5f-8745-b0aa06ee4fcb",
+  "type": "rapid",
+  "title": "توعية سريعة في طابور المساعدات",
+  "date": "2026-12-23",
+  "location": "خانيونس",
+  "place": "",
+  "female": 16,
+  "male": 26,
+  "children": 16,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 10,
+  "createdBy": "team10.facilitator@example.org",
+  "createdByName": "سارة حمدان",
+  "createdAt": "2026-12-23T09:04:00.000Z",
+  "updatedAt": "2026-12-23T18:25:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-23T09:04:00.000Z",
+    "by": "سارة حمدان",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-23T14:10:00.000Z",
+    "by": "سارة حمدان",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-23T16:13:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-23T18:25:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "c8aa3620-82a4-2e2a-2697-2d4109a910e4",
+  "type": "rapid",
+  "title": "توعية سريعة عند نقطة المياه",
+  "date": "2026-12-06",
+  "location": "المغازي",
+  "place": "",
+  "female": 31,
+  "male": 30,
+  "children": 25,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "submitted",
+  "reviewNote": "",
+  "team": 11,
+  "createdBy": "team11.facilitator@example.org",
+  "createdByName": "كريم العمري",
+  "createdAt": "2026-12-06T09:57:00.000Z",
+  "updatedAt": "2026-12-06T14:00:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-06T09:57:00.000Z",
+    "by": "كريم العمري",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-06T14:00:00.000Z",
+    "by": "كريم العمري",
+    "role": "staff",
+    "action": "submit"
+   }
+  ]
+ },
+ {
+  "id": "3c09a19c-ee1c-1f9e-4969-878d767e642b",
+  "type": "session",
+  "title": "جلسة توعية بمخاطر الذخائر",
+  "date": "2026-12-10",
+  "location": "دير البلح",
+  "place": "نقطة تعليمية - حي البصة",
+  "female": 32,
+  "male": 5,
+  "children": 4,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "draft",
+  "reviewNote": "",
+  "team": 12,
+  "createdBy": "team12.facilitator@example.org",
+  "createdByName": "رنا الخطيب",
+  "createdAt": "2026-12-10T09:45:00.000Z",
+  "updatedAt": "2026-12-10T09:45:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-10T09:45:00.000Z",
+    "by": "رنا الخطيب",
+    "role": "staff",
+    "action": "created"
+   }
+  ]
+ },
+ {
+  "id": "6b48ec86-0e53-1fc4-2e34-90792b15ee7a",
+  "type": "session",
+  "title": "جلسة تعريف بالأجسام المشبوهة",
+  "date": "2026-12-26",
+  "location": "دير البلح",
+  "place": "مركز إيواء البركة",
+  "female": 16,
+  "male": 10,
+  "children": 2,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "draft",
+  "reviewNote": "",
+  "team": 13,
+  "createdBy": "team13.facilitator@example.org",
+  "createdByName": "بلال النجار",
+  "createdAt": "2026-12-26T09:46:00.000Z",
+  "updatedAt": "2026-12-26T09:46:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-26T09:46:00.000Z",
+    "by": "بلال النجار",
+    "role": "staff",
+    "action": "created"
+   }
+  ]
+ },
+ {
+  "id": "06105a2a-bc2b-4e6b-e40a-f2c5bdbaee71",
+  "type": "session",
+  "title": "جلسة توعية للأطفال بالرسم",
+  "date": "2026-12-13",
+  "location": "دير البلح",
+  "place": "مركز إيواء البركة",
+  "female": 22,
+  "male": 15,
+  "children": 7,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 14,
+  "createdBy": "team14.facilitator@example.org",
+  "createdByName": "فادي الخطيب",
+  "createdAt": "2026-12-13T09:49:00.000Z",
+  "updatedAt": "2026-12-13T18:04:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-13T09:49:00.000Z",
+    "by": "فادي الخطيب",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-13T14:29:00.000Z",
+    "by": "فادي الخطيب",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-13T16:23:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-13T18:04:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "4df24e6b-b4f2-a221-be12-631af258b0ea",
+  "type": "rapid",
+  "title": "توعية سريعة في السوق",
+  "date": "2026-12-01",
+  "location": "دير البلح",
+  "place": "",
+  "female": 21,
+  "male": 15,
+  "children": 18,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 15,
+  "createdBy": "team15.facilitator@example.org",
+  "createdByName": "خالد الشاعر",
+  "createdAt": "2026-12-01T09:02:00.000Z",
+  "updatedAt": "2026-12-01T18:19:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T09:02:00.000Z",
+    "by": "خالد الشاعر",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-01T14:55:00.000Z",
+    "by": "خالد الشاعر",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-01T16:38:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-01T18:19:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "072f1a6d-afd2-a12e-3b23-47bf153baac6",
+  "type": "rapid",
+  "title": "توعية سريعة في الشارع",
+  "date": "2026-12-16",
+  "location": "البريج",
+  "place": "",
+  "female": 6,
+  "male": 30,
+  "children": 22,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 1,
+  "createdBy": "team1.facilitator@example.org",
+  "createdByName": "ريم الأسطل",
+  "createdAt": "2026-12-16T09:05:00.000Z",
+  "updatedAt": "2026-12-16T18:36:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-16T09:05:00.000Z",
+    "by": "ريم الأسطل",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-16T14:26:00.000Z",
+    "by": "ريم الأسطل",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-16T16:04:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-16T18:36:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "99de8e99-90ac-b10b-8a14-ce78624422b4",
+  "type": "session",
+  "title": "جلسة توعية بمخاطر الذخائر",
+  "date": "2026-12-10",
+  "location": "النصيرات",
+  "place": "مركز إيواء - السوق",
+  "female": 29,
+  "male": 23,
+  "children": 4,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "draft",
+  "reviewNote": "",
+  "team": 2,
+  "createdBy": "team2.facilitator@example.org",
+  "createdByName": "محمد نصار",
+  "createdAt": "2026-12-10T09:34:00.000Z",
+  "updatedAt": "2026-12-10T09:34:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-10T09:34:00.000Z",
+    "by": "محمد نصار",
+    "role": "staff",
+    "action": "created"
+   }
+  ]
+ },
+ {
+  "id": "baa0ec34-1dcc-3845-e650-75f024a062fe",
+  "type": "rapid",
+  "title": "توعية سريعة في السوق",
+  "date": "2026-12-10",
+  "location": "رفح - المواصي",
+  "place": "",
+  "female": 34,
+  "male": 29,
+  "children": 21,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "draft",
+  "reviewNote": "",
+  "team": 3,
+  "createdBy": "team3.facilitator@example.org",
+  "createdByName": "حسن سالم",
+  "createdAt": "2026-12-10T09:04:00.000Z",
+  "updatedAt": "2026-12-10T09:04:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-10T09:04:00.000Z",
+    "by": "حسن سالم",
+    "role": "staff",
+    "action": "created"
+   }
+  ]
+ },
+ {
+  "id": "3aa3b57e-39c6-e3ae-d357-6e30d6f1268a",
+  "type": "session",
+  "title": "جلسة توعية للأطفال بالرسم",
+  "date": "2026-12-24",
+  "location": "الزوايدة",
+  "place": "مركز إيواء - البحر",
+  "female": 9,
+  "male": 10,
+  "children": 12,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "submitted",
+  "reviewNote": "",
+  "team": 4,
+  "createdBy": "team4.facilitator@example.org",
+  "createdByName": "رنا الحلو",
+  "createdAt": "2026-12-24T09:38:00.000Z",
+  "updatedAt": "2026-12-24T14:05:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-24T09:38:00.000Z",
+    "by": "رنا الحلو",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-24T14:05:00.000Z",
+    "by": "رنا الحلو",
+    "role": "staff",
+    "action": "submit"
+   }
+  ]
+ },
+ {
+  "id": "57c291e7-69b8-b4a7-bb46-f08fb321194f",
+  "type": "training",
+  "title": "تدريب على الإسعافات الأولية النفسية",
+  "date": "2026-12-07",
+  "location": "دير البلح",
+  "place": "مقر الجمعية - دير البلح",
+  "female": 7,
+  "male": 5,
+  "children": 0,
+  "notes": "بيانات تجريبية (synthetic)",
+  "status": "approved",
+  "reviewNote": "",
+  "team": 5,
+  "createdBy": "team5.facilitator@example.org",
+  "createdByName": "يوسف قاسم",
+  "createdAt": "2026-12-07T09:56:00.000Z",
+  "updatedAt": "2026-12-07T18:14:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-07T09:56:00.000Z",
+    "by": "يوسف قاسم",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-07T14:12:00.000Z",
+    "by": "يوسف قاسم",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-07T16:53:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-07T18:14:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ }
+]

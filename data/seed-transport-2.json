@@ -1,0 +1,1674 @@
+[
+ {
+  "id": "2026-12_team1.facilitator2@example.org",
+  "month": "2026-12",
+  "staffEmail": "team1.facilitator2@example.org",
+  "staffName": "ريم الأسطل",
+  "team": 1,
+  "status": "approved",
+  "reviewNote": "",
+  "trips": [
+   {
+    "id": "558007a4-853e-1c91-0ad2-1b929e3e8c68",
+    "date": "2026-12-02",
+    "route": "دير البلح – المغازي",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "07:30",
+    "return": "15:30",
+    "cost": 2
+   },
+   {
+    "id": "eed91f17-80eb-0e2d-0796-5ac1c97ed32c",
+    "date": "2026-12-03",
+    "route": "دير البلح – المغازي",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "09:00",
+    "return": "13:00",
+    "cost": 2
+   },
+   {
+    "id": "29e1634b-9473-4716-6ff1-7e8348e3af28",
+    "date": "2026-12-05",
+    "route": "دير البلح – النصيرات",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "08:30",
+    "return": "12:30",
+    "cost": 2.5
+   },
+   {
+    "id": "94978170-f0fe-b24b-6c91-09c74a4be786",
+    "date": "2026-12-06",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "08:30",
+    "return": "13:00",
+    "cost": 2
+   },
+   {
+    "id": "2ace009d-2505-e6d9-95fd-073efa0efaed",
+    "date": "2026-12-09",
+    "route": "دير البلح – النصيرات",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "08:30",
+    "return": "13:00",
+    "cost": 2.5
+   },
+   {
+    "id": "8dd7a446-1d81-6a73-9bec-03b72898f4db",
+    "date": "2026-12-14",
+    "route": "دير البلح – النصيرات",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "07:30",
+    "return": "15:30",
+    "cost": 2.5
+   },
+   {
+    "id": "ee183819-5809-8bc6-f971-26be44ea79d1",
+    "date": "2026-12-16",
+    "route": "دير البلح – المغازي",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "08:30",
+    "return": "13:00",
+    "cost": 2
+   },
+   {
+    "id": "a08d0e06-3b6d-22c5-8e06-c4550c2d36e7",
+    "date": "2026-12-17",
+    "route": "دير البلح – المغازي",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "09:00",
+    "return": "13:00",
+    "cost": 2
+   },
+   {
+    "id": "c6dd18de-45fc-310d-d47d-15344e023e1d",
+    "date": "2026-12-20",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "08:00",
+    "return": "14:00",
+    "cost": 2
+   },
+   {
+    "id": "c9ab0be0-babd-c038-6385-1cc2ae7d5691",
+    "date": "2026-12-26",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "09:00",
+    "return": "15:30",
+    "cost": 2
+   },
+   {
+    "id": "00095f49-daed-1a88-b842-fe4d9cb49bf5",
+    "date": "2026-12-27",
+    "route": "دير البلح – خانيونس",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "08:00",
+    "return": "12:30",
+    "cost": 3
+   }
+  ],
+  "total": 24.5,
+  "createdAt": "2026-12-01T08:00:00.000Z",
+  "updatedAt": "2026-12-28T09:30:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T08:00:00.000Z",
+    "by": "ريم الأسطل",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-27T15:30:00.000Z",
+    "by": "ريم الأسطل",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-27T17:30:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-28T09:30:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "2026-12_team2.facilitator2@example.org",
+  "month": "2026-12",
+  "staffEmail": "team2.facilitator2@example.org",
+  "staffName": "حسن البنا",
+  "team": 2,
+  "status": "submitted",
+  "reviewNote": "",
+  "trips": [
+   {
+    "id": "6369c424-c833-28f1-dbba-a4081aa05a37",
+    "date": "2026-12-01",
+    "route": "خانيونس – المواصي",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "08:30",
+    "return": "12:30",
+    "cost": 2.5
+   },
+   {
+    "id": "1afe633a-7d95-87b3-a265-95e454e0a539",
+    "date": "2026-12-02",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "07:30",
+    "return": "14:00",
+    "cost": 2
+   },
+   {
+    "id": "71962844-2a38-d193-526b-92b2d4fa8ac5",
+    "date": "2026-12-03",
+    "route": "دير البلح – المغازي",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "08:30",
+    "return": "13:00",
+    "cost": 2
+   },
+   {
+    "id": "8693cceb-6691-84fb-7271-9d68ea00d23b",
+    "date": "2026-12-06",
+    "route": "النصيرات – البريج",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "07:30",
+    "return": "12:30",
+    "cost": 1.5
+   },
+   {
+    "id": "5d58ad15-3dd5-9dc3-d8c8-0b4e2395eb84",
+    "date": "2026-12-07",
+    "route": "النصيرات – البريج",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "08:00",
+    "return": "12:30",
+    "cost": 1.5
+   },
+   {
+    "id": "67e2b0e3-ab7f-5677-ef4b-669e62636e21",
+    "date": "2026-12-08",
+    "route": "دير البلح – المغازي",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "08:00",
+    "return": "14:00",
+    "cost": 2
+   },
+   {
+    "id": "1599c3b2-fb0c-aea6-1b56-aefc98f091fb",
+    "date": "2026-12-09",
+    "route": "خانيونس – المواصي",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "08:00",
+    "return": "13:00",
+    "cost": 2.5
+   },
+   {
+    "id": "fafd6330-36ae-2c78-e503-7d25053a31e2",
+    "date": "2026-12-14",
+    "route": "خانيونس – المواصي",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "09:00",
+    "return": "15:30",
+    "cost": 2.5
+   },
+   {
+    "id": "57ed73bb-23fd-1940-4f95-9fdc7ac120a3",
+    "date": "2026-12-19",
+    "route": "دير البلح – خانيونس",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "07:30",
+    "return": "14:00",
+    "cost": 3
+   },
+   {
+    "id": "c06d3e12-e10d-432a-90a1-d58055fb9389",
+    "date": "2026-12-21",
+    "route": "خانيونس – المواصي",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "08:30",
+    "return": "13:00",
+    "cost": 2.5
+   },
+   {
+    "id": "77db2851-6a2e-ac60-4e9e-eb593b132bb1",
+    "date": "2026-12-23",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "07:30",
+    "return": "13:00",
+    "cost": 2
+   },
+   {
+    "id": "ad818add-ed31-d1d0-a403-a3ffc5f1d90a",
+    "date": "2026-12-26",
+    "route": "خانيونس – المواصي",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "08:30",
+    "return": "12:30",
+    "cost": 2.5
+   }
+  ],
+  "total": 26.5,
+  "createdAt": "2026-12-01T08:00:00.000Z",
+  "updatedAt": "2026-12-27T15:30:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T08:00:00.000Z",
+    "by": "حسن البنا",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-27T15:30:00.000Z",
+    "by": "حسن البنا",
+    "role": "staff",
+    "action": "submit"
+   }
+  ]
+ },
+ {
+  "id": "2026-12_team3.facilitator2@example.org",
+  "month": "2026-12",
+  "staffEmail": "team3.facilitator2@example.org",
+  "staffName": "نادر النجار",
+  "team": 3,
+  "status": "returned",
+  "reviewNote": "يرجى إرفاق تفاصيل رحلة 14/12",
+  "trips": [
+   {
+    "id": "6fb6ebb2-1731-d728-f800-61cfa25d3aad",
+    "date": "2026-12-02",
+    "route": "دير البلح – خانيونس",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "08:30",
+    "return": "12:30",
+    "cost": 3
+   },
+   {
+    "id": "64df6a3e-cfda-20bd-9477-736ac7d6b3cd",
+    "date": "2026-12-03",
+    "route": "النصيرات – البريج",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "09:00",
+    "return": "12:30",
+    "cost": 1.5
+   },
+   {
+    "id": "755de319-f7d0-1f01-1d95-5d709163f34c",
+    "date": "2026-12-07",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "07:30",
+    "return": "15:30",
+    "cost": 2
+   },
+   {
+    "id": "dafd7e25-32c5-684f-314b-11a3b755e4ca",
+    "date": "2026-12-09",
+    "route": "دير البلح – النصيرات",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "08:00",
+    "return": "13:00",
+    "cost": 2.5
+   },
+   {
+    "id": "05e31397-f852-8447-7998-b0bf03c0a3b0",
+    "date": "2026-12-10",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "09:00",
+    "return": "13:00",
+    "cost": 2
+   },
+   {
+    "id": "7051c4fd-0456-f50b-281d-5d52710a57fc",
+    "date": "2026-12-15",
+    "route": "خانيونس – المواصي",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "08:00",
+    "return": "15:30",
+    "cost": 2.5
+   },
+   {
+    "id": "d1085d23-1714-21df-c4b6-f5bff3dc892a",
+    "date": "2026-12-16",
+    "route": "دير البلح – المغازي",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "07:30",
+    "return": "13:00",
+    "cost": 2
+   },
+   {
+    "id": "d5ceb2d4-c687-ec67-8a28-64007f1a68cc",
+    "date": "2026-12-19",
+    "route": "دير البلح – النصيرات",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "09:00",
+    "return": "12:30",
+    "cost": 2.5
+   },
+   {
+    "id": "01252230-cb80-9690-3fcd-62901c127eba",
+    "date": "2026-12-22",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "09:00",
+    "return": "14:00",
+    "cost": 2
+   }
+  ],
+  "total": 20.0,
+  "createdAt": "2026-12-01T08:00:00.000Z",
+  "updatedAt": "2026-12-27T18:00:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T08:00:00.000Z",
+    "by": "نادر النجار",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-27T15:30:00.000Z",
+    "by": "نادر النجار",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-27T18:00:00.000Z",
+    "by": "منى سالم",
+    "role": "coordinator",
+    "action": "return",
+    "note": "يرجى إرفاق تفاصيل رحلة 14/12"
+   }
+  ]
+ },
+ {
+  "id": "2026-12_team4.facilitator2@example.org",
+  "month": "2026-12",
+  "staffEmail": "team4.facilitator2@example.org",
+  "staffName": "وسيم نصار",
+  "team": 4,
+  "status": "approved",
+  "reviewNote": "",
+  "trips": [
+   {
+    "id": "5052398b-d680-0849-e3d6-ee88121f7036",
+    "date": "2026-12-03",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "08:00",
+    "return": "15:30",
+    "cost": 2
+   },
+   {
+    "id": "9d490a14-63cd-de45-9542-4dc3e9afdbfa",
+    "date": "2026-12-08",
+    "route": "دير البلح – خانيونس",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "09:00",
+    "return": "12:30",
+    "cost": 3
+   },
+   {
+    "id": "60ab63cb-f89e-1046-52d8-0aa306fed3b7",
+    "date": "2026-12-09",
+    "route": "دير البلح – النصيرات",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "07:30",
+    "return": "12:30",
+    "cost": 2.5
+   },
+   {
+    "id": "0d602006-f75c-42f8-938d-a4da4a85f6d9",
+    "date": "2026-12-13",
+    "route": "دير البلح – النصيرات",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "08:00",
+    "return": "15:30",
+    "cost": 2.5
+   },
+   {
+    "id": "bcc0b317-809e-2a90-79e1-973ecadebe0e",
+    "date": "2026-12-19",
+    "route": "دير البلح – المغازي",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "07:30",
+    "return": "12:30",
+    "cost": 2
+   },
+   {
+    "id": "35cc3bd2-2051-3dc2-7edc-967629cea76b",
+    "date": "2026-12-20",
+    "route": "النصيرات – البريج",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "08:00",
+    "return": "15:30",
+    "cost": 1.5
+   },
+   {
+    "id": "f35c0d5e-064a-525d-2132-350bf783de63",
+    "date": "2026-12-22",
+    "route": "دير البلح – النصيرات",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "07:30",
+    "return": "15:30",
+    "cost": 2.5
+   },
+   {
+    "id": "7d0a826c-5460-22d5-ded7-c59646c2062a",
+    "date": "2026-12-23",
+    "route": "دير البلح – خانيونس",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "09:00",
+    "return": "13:00",
+    "cost": 3
+   },
+   {
+    "id": "cd680638-eb25-1f41-1684-3afb321db739",
+    "date": "2026-12-24",
+    "route": "خانيونس – المواصي",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "09:00",
+    "return": "15:30",
+    "cost": 2.5
+   },
+   {
+    "id": "26beaaf5-6898-02d2-b08c-8b6842859d2e",
+    "date": "2026-12-26",
+    "route": "النصيرات – البريج",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "08:00",
+    "return": "12:30",
+    "cost": 1.5
+   },
+   {
+    "id": "3cb774b8-c9b9-5426-d353-cd6b9e2272ec",
+    "date": "2026-12-27",
+    "route": "دير البلح – المغازي",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "08:00",
+    "return": "12:30",
+    "cost": 2
+   }
+  ],
+  "total": 25.0,
+  "createdAt": "2026-12-01T08:00:00.000Z",
+  "updatedAt": "2026-12-28T09:30:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T08:00:00.000Z",
+    "by": "وسيم نصار",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-27T15:30:00.000Z",
+    "by": "وسيم نصار",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-27T17:30:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-28T09:30:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "2026-12_team5.facilitator2@example.org",
+  "month": "2026-12",
+  "staffEmail": "team5.facilitator2@example.org",
+  "staffName": "آية الحلو",
+  "team": 5,
+  "status": "approved",
+  "reviewNote": "",
+  "trips": [
+   {
+    "id": "bc5e3d4f-9f0c-6638-74eb-8e5d1fc3994c",
+    "date": "2026-12-02",
+    "route": "دير البلح – المغازي",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "09:00",
+    "return": "15:30",
+    "cost": 2
+   },
+   {
+    "id": "4504b13e-8903-5f0d-83e4-b61e4270a308",
+    "date": "2026-12-06",
+    "route": "دير البلح – النصيرات",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "07:30",
+    "return": "12:30",
+    "cost": 2.5
+   },
+   {
+    "id": "e61bab3e-b71d-0cc5-05d3-c0aebbd60bce",
+    "date": "2026-12-07",
+    "route": "دير البلح – خانيونس",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "07:30",
+    "return": "15:30",
+    "cost": 3
+   },
+   {
+    "id": "4abe4665-50a3-eac9-0830-ca84c40b29ec",
+    "date": "2026-12-08",
+    "route": "دير البلح – المغازي",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "08:30",
+    "return": "14:00",
+    "cost": 2
+   },
+   {
+    "id": "8dbd9366-4cac-fa27-97b7-c605ae447255",
+    "date": "2026-12-09",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "07:30",
+    "return": "12:30",
+    "cost": 2
+   },
+   {
+    "id": "b2a19d2f-eaea-138a-7705-78bf5ec2096e",
+    "date": "2026-12-12",
+    "route": "دير البلح – النصيرات",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "07:30",
+    "return": "14:00",
+    "cost": 2.5
+   },
+   {
+    "id": "19e7cf73-93a8-9adf-2d5a-fc2590d405fd",
+    "date": "2026-12-13",
+    "route": "دير البلح – المغازي",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "07:30",
+    "return": "15:30",
+    "cost": 2
+   },
+   {
+    "id": "d795e6ed-d29a-31e0-76c8-4308ccfaeec2",
+    "date": "2026-12-16",
+    "route": "النصيرات – البريج",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "08:30",
+    "return": "13:00",
+    "cost": 1.5
+   },
+   {
+    "id": "f810808a-baeb-f2ab-ef5a-ecc46848f91c",
+    "date": "2026-12-17",
+    "route": "دير البلح – المغازي",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "09:00",
+    "return": "15:30",
+    "cost": 2
+   },
+   {
+    "id": "c9b7d0a5-c83c-7600-fe31-be4fd3c40f19",
+    "date": "2026-12-22",
+    "route": "خانيونس – المواصي",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "08:00",
+    "return": "14:00",
+    "cost": 2.5
+   },
+   {
+    "id": "ee5b6709-6789-1dc5-b2ba-331c1a6026ce",
+    "date": "2026-12-24",
+    "route": "دير البلح – خانيونس",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "08:00",
+    "return": "14:00",
+    "cost": 3
+   },
+   {
+    "id": "0fb8cf13-e470-50c2-d0a3-9e18e359cdd3",
+    "date": "2026-12-26",
+    "route": "دير البلح – المغازي",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "08:00",
+    "return": "13:00",
+    "cost": 2
+   }
+  ],
+  "total": 27.0,
+  "createdAt": "2026-12-01T08:00:00.000Z",
+  "updatedAt": "2026-12-28T09:30:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T08:00:00.000Z",
+    "by": "آية الحلو",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-27T15:30:00.000Z",
+    "by": "آية الحلو",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-27T17:30:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-28T09:30:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "2026-12_team6.facilitator2@example.org",
+  "month": "2026-12",
+  "staffEmail": "team6.facilitator2@example.org",
+  "staffName": "هالة أحمد",
+  "team": 6,
+  "status": "approved",
+  "reviewNote": "",
+  "trips": [
+   {
+    "id": "05b2189a-46ee-ae95-7d67-58d085157a9e",
+    "date": "2026-12-03",
+    "route": "النصيرات – البريج",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "07:30",
+    "return": "15:30",
+    "cost": 1.5
+   },
+   {
+    "id": "1994c926-7e39-1f94-af88-3964762b7316",
+    "date": "2026-12-05",
+    "route": "دير البلح – خانيونس",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "07:30",
+    "return": "12:30",
+    "cost": 3
+   },
+   {
+    "id": "9cc316a4-7e2d-b60a-2ff4-094304a495b6",
+    "date": "2026-12-08",
+    "route": "دير البلح – خانيونس",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "08:30",
+    "return": "14:00",
+    "cost": 3
+   },
+   {
+    "id": "b230bfa4-7f4d-fd76-d137-1e36e5362e94",
+    "date": "2026-12-13",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "07:30",
+    "return": "14:00",
+    "cost": 2
+   },
+   {
+    "id": "1be38aec-8394-783e-fb92-c18c91b04fbe",
+    "date": "2026-12-20",
+    "route": "دير البلح – النصيرات",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "07:30",
+    "return": "15:30",
+    "cost": 2.5
+   },
+   {
+    "id": "9615a45a-e983-2b4b-6f12-eb7ce2c1ddad",
+    "date": "2026-12-22",
+    "route": "دير البلح – النصيرات",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "09:00",
+    "return": "13:00",
+    "cost": 2.5
+   },
+   {
+    "id": "8854d0e4-dfff-9cf9-8c71-ac89c0a90d47",
+    "date": "2026-12-24",
+    "route": "دير البلح – خانيونس",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "08:00",
+    "return": "15:30",
+    "cost": 3
+   },
+   {
+    "id": "6ba3ff36-7052-ef91-844b-596662f22a0f",
+    "date": "2026-12-27",
+    "route": "دير البلح – المغازي",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "08:00",
+    "return": "15:30",
+    "cost": 2
+   }
+  ],
+  "total": 19.5,
+  "createdAt": "2026-12-01T08:00:00.000Z",
+  "updatedAt": "2026-12-28T09:30:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T08:00:00.000Z",
+    "by": "هالة أحمد",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-27T15:30:00.000Z",
+    "by": "هالة أحمد",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-27T17:30:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-28T09:30:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ },
+ {
+  "id": "2026-12_team7.facilitator2@example.org",
+  "month": "2026-12",
+  "staffEmail": "team7.facilitator2@example.org",
+  "staffName": "فادي عودة",
+  "team": 7,
+  "status": "reviewed",
+  "reviewNote": "",
+  "trips": [
+   {
+    "id": "28c55d62-c703-1977-bf50-2befaf16cca4",
+    "date": "2026-12-06",
+    "route": "دير البلح – خانيونس",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "07:30",
+    "return": "14:00",
+    "cost": 3
+   },
+   {
+    "id": "02a32d8a-b73d-6969-3d30-dd855dc7b963",
+    "date": "2026-12-08",
+    "route": "دير البلح – المغازي",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "08:00",
+    "return": "15:30",
+    "cost": 2
+   },
+   {
+    "id": "e2aa1c7a-a9b8-9704-320a-f225374ed8b8",
+    "date": "2026-12-10",
+    "route": "دير البلح – خانيونس",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "07:30",
+    "return": "12:30",
+    "cost": 3
+   },
+   {
+    "id": "e838f606-a157-3021-fa6f-5b7ae3ba848a",
+    "date": "2026-12-14",
+    "route": "دير البلح – المغازي",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "07:30",
+    "return": "14:00",
+    "cost": 2
+   },
+   {
+    "id": "832ccba2-e847-225a-8faa-e95106a56aea",
+    "date": "2026-12-19",
+    "route": "دير البلح – المغازي",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "07:30",
+    "return": "15:30",
+    "cost": 2
+   },
+   {
+    "id": "1782057b-d5f0-d9cf-232d-b77ac80859ef",
+    "date": "2026-12-20",
+    "route": "دير البلح – المغازي",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "08:00",
+    "return": "12:30",
+    "cost": 2
+   }
+  ],
+  "total": 14,
+  "createdAt": "2026-12-01T08:00:00.000Z",
+  "updatedAt": "2026-12-27T17:30:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T08:00:00.000Z",
+    "by": "فادي عودة",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-27T15:30:00.000Z",
+    "by": "فادي عودة",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-27T17:30:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   }
+  ]
+ },
+ {
+  "id": "2026-12_team8.facilitator2@example.org",
+  "month": "2026-12",
+  "staffEmail": "team8.facilitator2@example.org",
+  "staffName": "رنا أحمد",
+  "team": 8,
+  "status": "reviewed",
+  "reviewNote": "",
+  "trips": [
+   {
+    "id": "800ecd9f-6c04-be5f-a4c7-277778abeb1b",
+    "date": "2026-12-02",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "09:00",
+    "return": "12:30",
+    "cost": 2
+   },
+   {
+    "id": "8d66dbce-eaf1-434a-918b-a81c57060c92",
+    "date": "2026-12-03",
+    "route": "دير البلح – المغازي",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "09:00",
+    "return": "14:00",
+    "cost": 2
+   },
+   {
+    "id": "03200034-c169-173a-64a5-406834746b1c",
+    "date": "2026-12-06",
+    "route": "دير البلح – خانيونس",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "09:00",
+    "return": "12:30",
+    "cost": 3
+   },
+   {
+    "id": "2b6f77d2-ac7d-1366-6539-e28f95ded6f8",
+    "date": "2026-12-10",
+    "route": "النصيرات – البريج",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "07:30",
+    "return": "15:30",
+    "cost": 1.5
+   },
+   {
+    "id": "aa10077b-ce0d-04c3-3eba-4927e942913a",
+    "date": "2026-12-14",
+    "route": "خانيونس – المواصي",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "07:30",
+    "return": "15:30",
+    "cost": 2.5
+   },
+   {
+    "id": "f1e0e41c-9d58-281c-2ccf-00f9858cb1ab",
+    "date": "2026-12-15",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "08:00",
+    "return": "13:00",
+    "cost": 2
+   },
+   {
+    "id": "2e6ec8b4-7492-f8d6-2345-da55e4c11346",
+    "date": "2026-12-16",
+    "route": "خانيونس – المواصي",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "09:00",
+    "return": "13:00",
+    "cost": 2.5
+   },
+   {
+    "id": "cde109aa-7b8b-bf68-cb1e-114f193d0fd9",
+    "date": "2026-12-17",
+    "route": "النصيرات – البريج",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "07:30",
+    "return": "14:00",
+    "cost": 1.5
+   },
+   {
+    "id": "c8382333-f29f-68b1-5ab8-ea01b34b38de",
+    "date": "2026-12-21",
+    "route": "دير البلح – المغازي",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "09:00",
+    "return": "14:00",
+    "cost": 2
+   },
+   {
+    "id": "c501ff9c-2840-5628-4727-0aec55c36f78",
+    "date": "2026-12-26",
+    "route": "النصيرات – البريج",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "08:30",
+    "return": "13:00",
+    "cost": 1.5
+   }
+  ],
+  "total": 20.5,
+  "createdAt": "2026-12-01T08:00:00.000Z",
+  "updatedAt": "2026-12-27T17:30:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T08:00:00.000Z",
+    "by": "رنا أحمد",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-27T15:30:00.000Z",
+    "by": "رنا أحمد",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-27T17:30:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   }
+  ]
+ },
+ {
+  "id": "2026-12_team9.facilitator2@example.org",
+  "month": "2026-12",
+  "staffEmail": "team9.facilitator2@example.org",
+  "staffName": "هبة الحلو",
+  "team": 9,
+  "status": "draft",
+  "reviewNote": "",
+  "trips": [
+   {
+    "id": "1317b60d-3a5a-0ed7-431e-6c4c29ff7230",
+    "date": "2026-12-02",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "07:30",
+    "return": "13:00",
+    "cost": 2
+   },
+   {
+    "id": "2e433ab9-0105-1ac7-5a89-474942323c4d",
+    "date": "2026-12-06",
+    "route": "خانيونس – المواصي",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "09:00",
+    "return": "12:30",
+    "cost": 2.5
+   },
+   {
+    "id": "ab1e32f2-fe34-3833-5958-341c673a9316",
+    "date": "2026-12-08",
+    "route": "النصيرات – البريج",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "08:30",
+    "return": "13:00",
+    "cost": 1.5
+   },
+   {
+    "id": "c2dcb7da-1ea5-2aec-77a9-083283ce3524",
+    "date": "2026-12-15",
+    "route": "خانيونس – المواصي",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "07:30",
+    "return": "12:30",
+    "cost": 2.5
+   },
+   {
+    "id": "8991c528-ea6d-2aa7-1fae-26ac78cf52c0",
+    "date": "2026-12-16",
+    "route": "دير البلح – خانيونس",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "07:30",
+    "return": "15:30",
+    "cost": 3
+   },
+   {
+    "id": "937e7c86-b108-7ec8-a1db-157ccfe8076f",
+    "date": "2026-12-19",
+    "route": "دير البلح – خانيونس",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "08:30",
+    "return": "15:30",
+    "cost": 3
+   },
+   {
+    "id": "25742b2f-18d9-89c0-69b6-f474b6c1ccac",
+    "date": "2026-12-24",
+    "route": "دير البلح – المغازي",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "08:00",
+    "return": "12:30",
+    "cost": 2
+   },
+   {
+    "id": "3457087e-865c-1a69-b21f-fc04e2280435",
+    "date": "2026-12-26",
+    "route": "دير البلح – المغازي",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "08:00",
+    "return": "12:30",
+    "cost": 2
+   }
+  ],
+  "total": 18.5,
+  "createdAt": "2026-12-01T08:00:00.000Z",
+  "updatedAt": "2026-12-01T08:00:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T08:00:00.000Z",
+    "by": "هبة الحلو",
+    "role": "staff",
+    "action": "created"
+   }
+  ]
+ },
+ {
+  "id": "2026-12_team10.facilitator2@example.org",
+  "month": "2026-12",
+  "staffEmail": "team10.facilitator2@example.org",
+  "staffName": "سارة حمدان",
+  "team": 10,
+  "status": "draft",
+  "reviewNote": "",
+  "trips": [
+   {
+    "id": "bfa88253-75d0-6357-ab3c-7ca033a48dd2",
+    "date": "2026-12-10",
+    "route": "خانيونس – المواصي",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "08:00",
+    "return": "15:30",
+    "cost": 2.5
+   },
+   {
+    "id": "cea0fa01-aa8f-6f14-c329-151af09e513f",
+    "date": "2026-12-13",
+    "route": "النصيرات – البريج",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "09:00",
+    "return": "13:00",
+    "cost": 1.5
+   },
+   {
+    "id": "234f3f9d-c6fe-0344-ae53-1a1285c0f03c",
+    "date": "2026-12-17",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "09:00",
+    "return": "15:30",
+    "cost": 2
+   },
+   {
+    "id": "e86675a2-202f-de67-ec43-5065599827b6",
+    "date": "2026-12-19",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "08:00",
+    "return": "12:30",
+    "cost": 2
+   },
+   {
+    "id": "734311df-1ebf-240c-9522-2f7ef760c4ce",
+    "date": "2026-12-20",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "07:30",
+    "return": "13:00",
+    "cost": 2
+   },
+   {
+    "id": "ba2e1417-c6d1-9e6c-59e3-adce831bf0c0",
+    "date": "2026-12-22",
+    "route": "دير البلح – خانيونس",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "08:00",
+    "return": "13:00",
+    "cost": 3
+   },
+   {
+    "id": "7e4a6de1-2bdf-a410-5d20-aebdf945a7ef",
+    "date": "2026-12-23",
+    "route": "النصيرات – البريج",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "08:30",
+    "return": "15:30",
+    "cost": 1.5
+   },
+   {
+    "id": "2a6a2d36-b81e-8807-e5d7-94b5c357e993",
+    "date": "2026-12-26",
+    "route": "النصيرات – البريج",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "07:30",
+    "return": "15:30",
+    "cost": 1.5
+   }
+  ],
+  "total": 16.0,
+  "createdAt": "2026-12-01T08:00:00.000Z",
+  "updatedAt": "2026-12-01T08:00:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T08:00:00.000Z",
+    "by": "سارة حمدان",
+    "role": "staff",
+    "action": "created"
+   }
+  ]
+ },
+ {
+  "id": "2026-12_team11.facilitator2@example.org",
+  "month": "2026-12",
+  "staffEmail": "team11.facilitator2@example.org",
+  "staffName": "لينا نصار",
+  "team": 11,
+  "status": "submitted",
+  "reviewNote": "",
+  "trips": [
+   {
+    "id": "be6e628c-9377-d4cd-2010-017da195a474",
+    "date": "2026-12-02",
+    "route": "دير البلح – النصيرات",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "09:00",
+    "return": "13:00",
+    "cost": 2.5
+   },
+   {
+    "id": "7393a388-a7ec-89c1-e38e-1081047b6fcd",
+    "date": "2026-12-05",
+    "route": "دير البلح – المغازي",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "08:30",
+    "return": "15:30",
+    "cost": 2
+   },
+   {
+    "id": "2b4c16bc-5d93-768d-bd5c-c9ac5587004b",
+    "date": "2026-12-07",
+    "route": "دير البلح – خانيونس",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "09:00",
+    "return": "13:00",
+    "cost": 3
+   },
+   {
+    "id": "42895907-cb1c-b5b8-2257-e2e36a0257e4",
+    "date": "2026-12-08",
+    "route": "دير البلح – خانيونس",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "08:30",
+    "return": "13:00",
+    "cost": 3
+   },
+   {
+    "id": "3296d4af-06f0-6e2a-ad0c-c7336b936ddc",
+    "date": "2026-12-09",
+    "route": "دير البلح – النصيرات",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "08:30",
+    "return": "12:30",
+    "cost": 2.5
+   },
+   {
+    "id": "876cd1d0-742f-3332-befd-4217c32f9685",
+    "date": "2026-12-13",
+    "route": "خانيونس – المواصي",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "09:00",
+    "return": "12:30",
+    "cost": 2.5
+   },
+   {
+    "id": "f0ce6ad5-b5a1-d371-10d6-29172e34e583",
+    "date": "2026-12-24",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "08:00",
+    "return": "14:00",
+    "cost": 2
+   },
+   {
+    "id": "1c30c093-641a-193d-28a8-fd42fcc04a5c",
+    "date": "2026-12-26",
+    "route": "دير البلح – النصيرات",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "08:00",
+    "return": "13:00",
+    "cost": 2.5
+   },
+   {
+    "id": "26ccc865-dfa5-da25-3a8b-b0c0cf76658f",
+    "date": "2026-12-27",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "08:00",
+    "return": "14:00",
+    "cost": 2
+   }
+  ],
+  "total": 22.0,
+  "createdAt": "2026-12-01T08:00:00.000Z",
+  "updatedAt": "2026-12-27T15:30:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T08:00:00.000Z",
+    "by": "لينا نصار",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-27T15:30:00.000Z",
+    "by": "لينا نصار",
+    "role": "staff",
+    "action": "submit"
+   }
+  ]
+ },
+ {
+  "id": "2026-12_team12.facilitator2@example.org",
+  "month": "2026-12",
+  "staffEmail": "team12.facilitator2@example.org",
+  "staffName": "رنا أحمد",
+  "team": 12,
+  "status": "submitted",
+  "reviewNote": "",
+  "trips": [
+   {
+    "id": "67a6ac8e-c2ad-049c-de55-a672e903e8d5",
+    "date": "2026-12-02",
+    "route": "خانيونس – المواصي",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "08:30",
+    "return": "13:00",
+    "cost": 2.5
+   },
+   {
+    "id": "066aedf7-da92-b45b-49df-9283ac0e31af",
+    "date": "2026-12-05",
+    "route": "دير البلح – النصيرات",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "07:30",
+    "return": "13:00",
+    "cost": 2.5
+   },
+   {
+    "id": "8b517f34-989e-af8c-59f3-cfac7c6bb72f",
+    "date": "2026-12-09",
+    "route": "النصيرات – البريج",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "09:00",
+    "return": "12:30",
+    "cost": 1.5
+   },
+   {
+    "id": "c410fe5b-8e5e-dcd2-0152-747de6f64c01",
+    "date": "2026-12-13",
+    "route": "النصيرات – البريج",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "08:00",
+    "return": "15:30",
+    "cost": 1.5
+   },
+   {
+    "id": "028cd4b7-0df2-48cd-9545-0fe552ca1c44",
+    "date": "2026-12-22",
+    "route": "دير البلح – خانيونس",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "09:00",
+    "return": "13:00",
+    "cost": 3
+   },
+   {
+    "id": "f65c78be-3313-103a-67cd-085aa35b5fe6",
+    "date": "2026-12-24",
+    "route": "خانيونس – المواصي",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "07:30",
+    "return": "14:00",
+    "cost": 2.5
+   }
+  ],
+  "total": 13.5,
+  "createdAt": "2026-12-01T08:00:00.000Z",
+  "updatedAt": "2026-12-27T15:30:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T08:00:00.000Z",
+    "by": "رنا أحمد",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-27T15:30:00.000Z",
+    "by": "رنا أحمد",
+    "role": "staff",
+    "action": "submit"
+   }
+  ]
+ },
+ {
+  "id": "2026-12_team13.facilitator2@example.org",
+  "month": "2026-12",
+  "staffEmail": "team13.facilitator2@example.org",
+  "staffName": "بلال النجار",
+  "team": 13,
+  "status": "submitted",
+  "reviewNote": "",
+  "trips": [
+   {
+    "id": "6e5a5c1d-74a6-dbe5-ca95-388c5731b08f",
+    "date": "2026-12-03",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "07:30",
+    "return": "12:30",
+    "cost": 2
+   },
+   {
+    "id": "792fae30-0f42-2fd7-2b11-8ff2d7ef8715",
+    "date": "2026-12-06",
+    "route": "دير البلح – المغازي",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "07:30",
+    "return": "13:00",
+    "cost": 2
+   },
+   {
+    "id": "f40fac52-256f-79f3-c8ed-a7c01fa5c3b6",
+    "date": "2026-12-13",
+    "route": "دير البلح – المغازي",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "07:30",
+    "return": "15:30",
+    "cost": 2
+   },
+   {
+    "id": "e83af707-5570-6e86-d153-36c82956bc72",
+    "date": "2026-12-15",
+    "route": "دير البلح – المغازي",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "08:00",
+    "return": "15:30",
+    "cost": 2
+   },
+   {
+    "id": "81d405b9-c774-c25d-aec7-228f6f34fae2",
+    "date": "2026-12-19",
+    "route": "دير البلح – خانيونس",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "07:30",
+    "return": "14:00",
+    "cost": 3
+   },
+   {
+    "id": "2571ffda-d146-6ec0-27d3-9c6be91a8553",
+    "date": "2026-12-24",
+    "route": "دير البلح – خانيونس",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "07:30",
+    "return": "14:00",
+    "cost": 3
+   },
+   {
+    "id": "d56b31dc-e875-ebef-4c25-3770b191a0a0",
+    "date": "2026-12-26",
+    "route": "خانيونس – المواصي",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "09:00",
+    "return": "13:00",
+    "cost": 2.5
+   }
+  ],
+  "total": 16.5,
+  "createdAt": "2026-12-01T08:00:00.000Z",
+  "updatedAt": "2026-12-27T15:30:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T08:00:00.000Z",
+    "by": "بلال النجار",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-27T15:30:00.000Z",
+    "by": "بلال النجار",
+    "role": "staff",
+    "action": "submit"
+   }
+  ]
+ },
+ {
+  "id": "2026-12_team14.facilitator2@example.org",
+  "month": "2026-12",
+  "staffEmail": "team14.facilitator2@example.org",
+  "staffName": "هبة البنا",
+  "team": 14,
+  "status": "reviewed",
+  "reviewNote": "",
+  "trips": [
+   {
+    "id": "779ef7ae-be6f-a854-e374-1409b168b15d",
+    "date": "2026-12-02",
+    "route": "النصيرات – البريج",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "09:00",
+    "return": "15:30",
+    "cost": 1.5
+   },
+   {
+    "id": "4333e6ee-6632-c6cf-e0b0-eb8158a718e4",
+    "date": "2026-12-03",
+    "route": "خانيونس – المواصي",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "08:30",
+    "return": "15:30",
+    "cost": 2.5
+   },
+   {
+    "id": "85053b20-77b4-8633-67a3-a6f0cdda1a08",
+    "date": "2026-12-07",
+    "route": "دير البلح – المغازي",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "08:30",
+    "return": "12:30",
+    "cost": 2
+   },
+   {
+    "id": "a279545b-5729-083a-09c6-859e8b4e90fc",
+    "date": "2026-12-13",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "09:00",
+    "return": "13:00",
+    "cost": 2
+   },
+   {
+    "id": "96e3d2f4-c859-f099-dd20-3812598d1c81",
+    "date": "2026-12-19",
+    "route": "خانيونس – المواصي",
+    "purpose": "جلسة Rapid في السوق",
+    "departure": "08:00",
+    "return": "12:30",
+    "cost": 2.5
+   },
+   {
+    "id": "3a4ad588-0d76-caf0-8fbd-838d68f01fb1",
+    "date": "2026-12-21",
+    "route": "خانيونس – المواصي",
+    "purpose": "اجتماع تنسيق مع الشركاء",
+    "departure": "09:00",
+    "return": "13:00",
+    "cost": 2.5
+   },
+   {
+    "id": "347a9f81-31db-2f48-4993-3e1653d1c137",
+    "date": "2026-12-24",
+    "route": "دير البلح – المغازي",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "07:30",
+    "return": "14:00",
+    "cost": 2
+   }
+  ],
+  "total": 15.0,
+  "createdAt": "2026-12-01T08:00:00.000Z",
+  "updatedAt": "2026-12-27T17:30:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T08:00:00.000Z",
+    "by": "هبة البنا",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-27T15:30:00.000Z",
+    "by": "هبة البنا",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-27T17:30:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   }
+  ]
+ },
+ {
+  "id": "2026-12_team15.facilitator2@example.org",
+  "month": "2026-12",
+  "staffEmail": "team15.facilitator2@example.org",
+  "staffName": "منى أحمد",
+  "team": 15,
+  "status": "approved",
+  "reviewNote": "",
+  "trips": [
+   {
+    "id": "7fbd408a-caec-a482-80a8-4a17256e6c36",
+    "date": "2026-12-06",
+    "route": "دير البلح – النصيرات",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "09:00",
+    "return": "13:00",
+    "cost": 2.5
+   },
+   {
+    "id": "e53ecca1-82f0-ab30-4990-21732b18f778",
+    "date": "2026-12-10",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "08:30",
+    "return": "14:00",
+    "cost": 2
+   },
+   {
+    "id": "2083d15a-e90a-2708-2f57-f2486b2e9fea",
+    "date": "2026-12-16",
+    "route": "النصيرات – البريج",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "07:30",
+    "return": "14:00",
+    "cost": 1.5
+   },
+   {
+    "id": "bd566d6f-319a-fc76-9a5e-8fc7a4c7fdfc",
+    "date": "2026-12-17",
+    "route": "دير البلح – النصيرات",
+    "purpose": "حضور تدريب في مقر الجمعية",
+    "departure": "08:30",
+    "return": "13:00",
+    "cost": 2.5
+   },
+   {
+    "id": "4f4bb566-ec4c-3223-4620-3c0fa64134cd",
+    "date": "2026-12-21",
+    "route": "دير البلح – الزوايدة",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "09:00",
+    "return": "12:30",
+    "cost": 2
+   },
+   {
+    "id": "c5bf1537-06a5-2cf6-f6df-246d36168a7c",
+    "date": "2026-12-24",
+    "route": "دير البلح – المغازي",
+    "purpose": "تنفيذ جلسة توعية",
+    "departure": "07:30",
+    "return": "12:30",
+    "cost": 2
+   },
+   {
+    "id": "3403a649-beab-5689-37e1-cc9b0b93022e",
+    "date": "2026-12-27",
+    "route": "دير البلح – النصيرات",
+    "purpose": "متابعة نقطة تعليمية",
+    "departure": "07:30",
+    "return": "15:30",
+    "cost": 2.5
+   }
+  ],
+  "total": 15.0,
+  "createdAt": "2026-12-01T08:00:00.000Z",
+  "updatedAt": "2026-12-28T09:30:00.000Z",
+  "history": [
+   {
+    "at": "2026-12-01T08:00:00.000Z",
+    "by": "منى أحمد",
+    "role": "staff",
+    "action": "created"
+   },
+   {
+    "at": "2026-12-27T15:30:00.000Z",
+    "by": "منى أحمد",
+    "role": "staff",
+    "action": "submit"
+   },
+   {
+    "at": "2026-12-27T17:30:00.000Z",
+    "by": "أحمد خالد",
+    "role": "coordinator",
+    "action": "review"
+   },
+   {
+    "at": "2026-12-28T09:30:00.000Z",
+    "by": "نغم حسونة",
+    "role": "manager",
+    "action": "approve"
+   }
+  ]
+ }
+]
