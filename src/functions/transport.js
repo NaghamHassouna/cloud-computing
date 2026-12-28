@@ -1,5 +1,7 @@
 const { app } = require('@azure/functions');
 const { randomUUID } = require('crypto');
+const fs = require('fs');
+const path = require('path');
 const { getContainer, readItem } = require('../lib/db');
 const { getUser, notSignedIn, forbidden } = require('../lib/auth');
 const { applyStep } = require('../lib/steps');
@@ -8,6 +10,9 @@ const { buildXlsx } = require('../lib/xlsx');
 // One sheet per facilitator per month, like SYF's paper transport sheet.
 const EDITABLE = ['draft', 'returned'];
 const DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+// The project this transport sheet belongs to, as printed on SYF's form
+const PROJECT = 'EORE-CPP/UNMAS (توعية عن مخلفات الحرب)';
+const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const STATUS = { draft: 'مسودة', submitted: 'بانتظار مراجعة المنسق', reviewed: 'بانتظار اعتماد المديرة', approved: 'معتمد', returned: 'مُرجَع للتعديل' };
 
 const isMonth = (m) => typeof m === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(m);
@@ -141,6 +146,84 @@ app.http('transportAction', {
 });
 
 // GET /api/transport/{id}/excel : download the sheet in SYF's layout
+app.http('exportTransport', {
+  methods: ['GET'],
+  authLevel: 'anonymous',
+  route: 'api/transport/{id}/excel',
+  handler: async (request) => {
+    const { user, error } = await signedIn(request);
+    if (error) return error;
+    const sheet = await readItem('transport', request.params.id);
+    if (!sheet) return { status: 404, jsonBody: { error: 'Sheet not found' } };
+    if (!canSee(user, sheet)) return forbidden;
+
+    // SYF's required layout: logo, title, project bar, staff details, trips table, total and signatures
+    const [year, month] = sheet.month.split('-');
+    const lastDay = new Date(Date.UTC(Number(year), Number(month), 0)).getUTCDate();
+    const monthName = `${MONTHS[Number(month) - 1]} ${year}`;
+    const trips = sheet.trips || [];
+    const shortDate = (d) => `${Number(d.slice(8, 10))}/${Number(d.slice(5, 7))}/${d.slice(0, 4)}`;
+    const signer = (action) => [...(sheet.history || [])].reverse().find((h) => h.action === action);
+    const signed = (h) => (h ? `${h.by} – ${shortDate(h.at.slice(0, 10))}` : '');
+    const box = (v, s, span) => [{ v, s }, ...Array(span - 1).fill({ s })];
+
+    const rows = [[{ v: 'Save Youth Future Society\nجمعية إنقاذ المستقبل الشبابي', s: 15 }], [], [], [], [],
+      box(`كشف مواصلات الموظف – ${monthName}`, 10, 9),
+      box(`مشروع ${PROJECT}`, 11, 9),
+      [...box('اسم الموظف', 12, 2), ...box(sheet.staffName, 13, 3), ...box('الشهر', 12, 2), ...box(monthName, 13, 2)],
+      [...box('المسمى الوظيفي', 12, 2), ...box(`ميسّر جلسات – الفرقة ${sheet.team || ''}`, 13, 3), ...box('العملة', 12, 2), ...box('دولار أمريكي (USD)', 13, 2)],
+      [...box('المشروع', 12, 2), ...box(PROJECT, 13, 3), ...box('الفترة', 12, 2), ...box(`1/${Number(month)}/${year} – ${lastDay}/${Number(month)}/${year}`, 13, 2)],
+      [], [],
+      ['#', 'التاريخ', 'اليوم', 'خط السير', 'ساعة البدء', 'ساعة الانتهاء', 'إجمالي المبلغ', 'التوقيع', 'ملاحظات'].map((v) => ({ v, s: 14 }))
+    ];
+    const first = rows.length + 1;
+    trips.forEach((t, i) => rows.push([
+      { v: i + 1, s: 5 }, { v: shortDate(t.date), s: 5 }, { v: dayName(t.date), s: 5 }, { v: t.route, s: 5 },
+      { v: t.departure, s: 5 }, { v: t.return, s: 5 }, { v: t.cost, s: 6 }, { v: '', s: 5 }, { v: t.purpose, s: 5 }
+    ]));
+    if (!trips.length) rows.push([...box('لا توجد رحلات', 5, 6), { v: 0, s: 6 }, { s: 5 }, { s: 5 }]);
+    const last = rows.length;
+    rows.push([...box('الإجمالي', 7, 6), { f: `SUM(G${first}:G${last})`, v: sheet.total || 0, s: 8 }, { s: 7 }, { s: 7 }]);
+    rows.push([], [
+      ...box('توقيع الموظف', 12, 3), ...box('مراجعة منسق المشروع', 12, 3), ...box('اعتماد مديرة المشروع', 12, 3)
+    ], [
+      ...box(signed(signer('submit')), 13, 3), ...box(signed(signer('review')), 13, 3), ...box(signed(signer('approve')), 13, 3)
+    ], [], [{ v: `صدر من نظام SYF Field Operations بتاريخ ${shortDate(new Date().toISOString().slice(0, 10))} · الحالة: ${STATUS[sheet.status] || sheet.status}`, s: 9 }]);
+
+    const totalRow = last + 1;
+    const span = (r, from, to) => `${from}${r}:${to}${r}`;
+    const merges = ['A1:I5', 'A6:I6', 'A7:I7'];
+    for (const r of [8, 9, 10]) merges.push(span(r, 'A', 'B'), span(r, 'C', 'E'), span(r, 'F', 'G'), span(r, 'H', 'I'));
+    if (!trips.length) merges.push(span(first, 'A', 'F'));
+    merges.push(span(totalRow, 'A', 'F'));
+    for (const r of [totalRow + 2, totalRow + 3]) merges.push(span(r, 'A', 'C'), span(r, 'D', 'F'), span(r, 'G', 'I'));
+    merges.push(span(totalRow + 5, 'A', 'I'));
+
+    let png = null;
+    try {
+      png = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'logo.png'));
+    } catch {
+      png = null; // the sheet still works without the logo
+    }
+    const file = buildXlsx({
+      name: `مواصلات ${sheet.month}`,
+      rows,
+      widths: [5, 12, 10, 34, 11, 11, 13, 14, 28],
+      heights: { 1: 22, 2: 22, 3: 22, 4: 22, 5: 22, 6: 28, 7: 24, 8: 22, 9: 22, 10: 22, 13: 30, [totalRow + 3]: 30 },
+      merges,
+      image: png && { png, col: 3, row: 0, width: 96, height: 96, offsetX: 205, offsetY: 4 }
+    });
+    const fileName = `transport-${sheet.month}-team${sheet.team || ''}.xlsx`;
+    return {
+      status: 200,
+      body: file,
+      headers: {
+        'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'Content-Disposition': `attachment; filename="${fileName}"`
+      }
+    };
+  }
+});
 app.http('exportTransport', {
   methods: ['GET'],
   authLevel: 'anonymous',
