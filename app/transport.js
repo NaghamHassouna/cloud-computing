@@ -1,6 +1,7 @@
 // Monthly transport sheet: facilitators add trips, coordinators review, the manager approves.
 // Uses $, api, safe, showMessage, me, STATUS and ACTION from app.js.
 const DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const LIMIT = 40;      // each facilitator's monthly allowance in $, the server checks it too
 let sheets = [];      // the sheets shown for the chosen month
 let mySheet = null;   // a facilitator's own sheet
 
@@ -79,6 +80,7 @@ function renderTransport() {
     const sheet = mySheet || { trips: [], total: 0, status: 'draft' };
     box.innerHTML = `
       <div class="activity-head"><span class="chip chip-${safe(sheet.status)}">${STATUS[sheet.status]}</span><span class="activity-meta">الفرقة ${safe(me.team)} · ${(sheet.trips || []).length} رحلة</span></div>
+      <div class="allowance ${sheet.total >= LIMIT ? 'full' : ''}"><span>المتبقي: <strong>${money(LIMIT - (sheet.total || 0))}</strong> من ${money(LIMIT)}</span><span class="bar"><span style="width:${Math.min(100, ((sheet.total || 0) / LIMIT) * 100)}%"></span></span></div>
       ${sheet.status === 'returned' && sheet.reviewNote ? `<div class="review-note">ملاحظة المراجعة: ${safe(sheet.reviewNote)}</div>` : ''}
       ${tripTable(sheet, canEdit())}
       ${mySheet ? sheetButtons(mySheet) + sheetHistory(mySheet) : ''}`;
@@ -97,7 +99,7 @@ function renderTransport() {
       <li class="activity">
         <div class="activity-head"><span class="type-chip">الفرقة ${safe(s.team)}</span><span class="chip chip-${safe(s.status)}">${STATUS[s.status] || safe(s.status)}</span></div>
         <div class="activity-title">${safe(s.staffName)}</div>
-        <div class="activity-meta">${(s.trips || []).length} رحلة · المجموع ${money(s.total)}</div>
+        <div class="activity-meta">${(s.trips || []).length} رحلة · المجموع ${money(s.total)} من ${money(LIMIT)}</div>
         ${s.status === 'returned' && s.reviewNote ? `<div class="review-note">ملاحظة المراجعة: ${safe(s.reviewNote)}</div>` : ''}
         <details class="history"><summary>عرض الرحلات</summary>${tripTable(s, false)}</details>
         ${sheetButtons(s)}
@@ -135,6 +137,11 @@ function setupTransport() {
     };
     if (trip.return <= trip.departure) {
       showMessage($('tMessage'), 'وقت العودة يجب أن يكون بعد وقت الذهاب.', 'error');
+      return;
+    }
+    const spent = (mySheet && mySheet.total) || 0;
+    if (spent + trip.cost > LIMIT) {
+      showMessage($('tMessage'), `تجاوزت الحد الشهري ${money(LIMIT)}. المتبقي لك ${money(LIMIT - spent)} فقط.`, 'error');
       return;
     }
     $('tripSaveBtn').disabled = true;

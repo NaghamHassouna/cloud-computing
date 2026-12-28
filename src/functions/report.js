@@ -2,6 +2,7 @@ const { app } = require('@azure/functions');
 const { getContainer } = require('../lib/db');
 const { getUser, notSignedIn, forbidden } = require('../lib/auth');
 const { buildXlsx } = require('../lib/xlsx');
+const { monthName, shortDate, box, sheetHeader } = require('../lib/brand');
 
 // The monthly report for the project manager: what was done, how many people were reached, and what transport cost.
 const TYPES = { session: 'Formal session', rapid: 'Rapid session', training: 'تدريب' };
@@ -107,13 +108,17 @@ app.http('monthlyReportExcel', {
     if (error) return error;
     const r = await buildReport(month);
     const [year, mm] = month.split('-');
-    const line = (label, value, style = 5) => [{ v: label, s: 5 }, { s: 5 }, { s: 5 }, { v: value, s: style }];
+    const lastDay = new Date(Date.UTC(Number(year), Number(mm), 0)).getUTCDate();
+    const widths = [18, 13, 11, 11, 12, 14, 24];
+    const header = sheetHeader(`التقرير الشهري للأنشطة الميدانية – ${monthName(month)}`, widths);
+    // A summary line: label across A–C, value across D–E
+    const line = (label, value, style = 13) => [...box(label, 12, 3), ...box(value, style === 6 ? 6 : 13, 2)];
 
-    const rows = [
-      [{ v: 'Save Youth Future Society', s: 1 }],
-      [{ v: `التقرير الشهري للأنشطة الميدانية – ${mm}/${year}`, s: 2 }],
+    const rows = [...header.rows,
+      [...box('الشهر', 12, 2), ...box(monthName(month), 13, 2), ...box('الفترة', 12, 1), ...box(`1/${Number(mm)}/${year} – ${lastDay}/${Number(mm)}/${year}`, 13, 2)],
+      [...box('عدد الفرق', 12, 2), ...box('15 فرقة (ميسّران لكل فرقة)', 13, 2), ...box('تاريخ الإصدار', 12, 1), ...box(shortDate(new Date().toISOString().slice(0, 10)), 13, 2)],
       [],
-      [{ v: 'الملخص', s: 4 }, { s: 4 }, { s: 4 }, { v: 'القيمة', s: 4 }],
+      [...box('الملخص', 14, 3), ...box('القيمة', 14, 2)],
       line('عدد الأنشطة', r.activities),
       line('الأنشطة المعتمدة', r.approved),
       line('إجمالي الحضور', r.attendance.total),
@@ -122,23 +127,34 @@ app.http('monthlyReportExcel', {
       line('منهم أطفال', r.attendance.children),
       line('الحضور في الأنشطة المعتمدة', r.attendance.approvedTotal),
       ...r.byType.map((t) => line(`${t.label} (عدد / حضور)`, `${t.count} / ${t.people}`)),
+      line('عدد كشوف المواصلات', r.transport.sheets),
       line('عدد رحلات المواصلات', r.transport.trips),
       line('تكلفة المواصلات ($)', r.transport.total, 6),
       line('تكلفة المواصلات المعتمدة ($)', r.transport.approvedTotal, 6),
       [],
-      ['الفرقة', 'عدد الأنشطة', 'المعتمدة', 'الحضور', 'منهم أطفال', 'المواصلات ($)', 'حالة كشف المواصلات'].map((v) => ({ v, s: 4 }))
+      ['الفرقة', 'عدد الأنشطة', 'المعتمدة', 'الحضور', 'منهم أطفال', 'المواصلات ($)', 'حالة كشوف المواصلات'].map((v) => ({ v, s: 14 }))
     ];
+    const summaryStart = 12;
+    const summaryEnd = rows.length - 2;
     const first = rows.length + 1;
     for (const t of r.teams) {
       rows.push([{ v: `الفرقة ${t.team}`, s: 5 }, { v: t.activities, s: 5 }, { v: t.approved, s: 5 }, { v: t.people, s: 5 }, { v: t.children, s: 5 }, { v: t.transport, s: 6 }, { v: t.transportStatus ? STATUS[t.transportStatus] : 'لا يوجد', s: 5 }]);
     }
     const last = rows.length;
     rows.push([{ v: 'المجموع', s: 7 }, ...['B', 'C', 'D', 'E'].map((c) => ({ f: `SUM(${c}${first}:${c}${last})`, s: 7 })), { f: `SUM(F${first}:F${last})`, s: 8 }, { s: 7 }]);
-    rows.push([], [{ v: `صدر من نظام SYF Field Operations بتاريخ ${new Date().toISOString().slice(0, 10)} · بيانات تجريبية`, s: 9 }]);
+    rows.push([], [{ v: `صدر من نظام SYF Field Operations · بيانات تجريبية (synthetic)`, s: 9 }]);
 
-    const summaryRows = Array.from({ length: rows.length }, (_, i) => i + 1).filter((n) => n >= 5 && n < first - 2);
-    const merges = ['A1:G1', 'A2:G2', 'A4:C4', ...summaryRows.map((n) => `A${n}:C${n}`)];
-    const file = buildXlsx({ name: `تقرير ${month}`, rows, widths: [16, 13, 11, 11, 12, 14, 24], merges });
+    const merges = [...header.merges, 'A8:B8', 'C8:D8', 'F8:G8', 'A9:B9', 'C9:D9', 'F9:G9'];
+    for (let n = summaryStart - 1; n <= summaryEnd; n++) merges.push(`A${n}:C${n}`, `D${n}:E${n}`);
+    merges.push(`A${rows.length}:G${rows.length}`);
+    const file = buildXlsx({
+      name: `تقرير ${month}`,
+      rows,
+      widths,
+      heights: { ...header.heights, 8: 22, 9: 22, [first - 1]: 30 },
+      merges,
+      image: header.image
+    });
     return {
       status: 200,
       body: file,

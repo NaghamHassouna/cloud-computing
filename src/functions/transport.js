@@ -1,18 +1,16 @@
 const { app } = require('@azure/functions');
 const { randomUUID } = require('crypto');
-const fs = require('fs');
-const path = require('path');
 const { getContainer, readItem } = require('../lib/db');
 const { getUser, notSignedIn, forbidden } = require('../lib/auth');
 const { applyStep } = require('../lib/steps');
 const { buildXlsx } = require('../lib/xlsx');
+const { PROJECT, monthName, shortDate, box, sheetHeader } = require('../lib/brand');
 
 // One sheet per facilitator per month, like SYF's paper transport sheet.
 const EDITABLE = ['draft', 'returned'];
+// Each facilitator has their own transport allowance of $40 a month (not shared with their teammate)
+const MONTHLY_LIMIT = 40;
 const DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-// The project this transport sheet belongs to, as printed on SYF's form
-const PROJECT = 'EORE-CPP/UNMAS (توعية عن مخلفات الحرب)';
-const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const STATUS = { draft: 'مسودة', submitted: 'بانتظار مراجعة المنسق', reviewed: 'بانتظار اعتماد المديرة', approved: 'معتمد', returned: 'مُرجَع للتعديل' };
 
 const isMonth = (m) => typeof m === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(m);
@@ -38,7 +36,7 @@ function validateTrips(month, list) {
     if (!isTime(t.departure) || !isTime(t.return)) return { error: `Trip ${n}: times must look like 08:30` };
     if (t.return <= t.departure) return { error: `Trip ${n}: the return time must be after the departure time` };
     const cost = Number(t.cost);
-    if (!Number.isFinite(cost) || cost < 0 || cost > 500) return { error: `Trip ${n}: the cost must be between 0 and 500` };
+    if (!Number.isFinite(cost) || cost < 0 || cost > MONTHLY_LIMIT) return { error: `Trip ${n}: the cost must be between 0 and ${MONTHLY_LIMIT}` };
     trips.push({ id: typeof t.id === 'string' && t.id.length <= 40 ? t.id : randomUUID(), date: t.date, route, purpose, departure: t.departure, return: t.return, cost: roundMoney(cost) });
   }
   trips.sort((a, b) => (a.date + a.departure).localeCompare(b.date + b.departure));
@@ -95,6 +93,10 @@ app.http('saveTransport', {
     }
     const checked = validateTrips(month, body && body.trips);
     if (checked.error) return { status: 400, jsonBody: { error: checked.error } };
+    const total = roundMoney(checked.trips.reduce((sum, t) => sum + t.cost, 0));
+    if (total > MONTHLY_LIMIT) {
+      return { status: 400, jsonBody: { error: `The monthly limit is $${MONTHLY_LIMIT}; this sheet would be $${total.toFixed(2)}` } };
+    }
 
     const id = sheetId(month, user.email);
     const existing = await readItem('transport', id);
@@ -108,7 +110,7 @@ app.http('saveTransport', {
       staffName: user.name,
       team: user.team,
       trips: checked.trips,
-      total: roundMoney(checked.trips.reduce((sum, t) => sum + t.cost, 0)),
+      total,
       updatedAt: now
     };
     const container = await getContainer('transport');
@@ -160,17 +162,15 @@ app.http('exportTransport', {
     // SYF's required layout: logo, title, project bar, staff details, trips table, total and signatures
     const [year, month] = sheet.month.split('-');
     const lastDay = new Date(Date.UTC(Number(year), Number(month), 0)).getUTCDate();
-    const monthName = `${MONTHS[Number(month) - 1]} ${year}`;
+    const name = monthName(sheet.month);
     const trips = sheet.trips || [];
-    const shortDate = (d) => `${Number(d.slice(8, 10))}/${Number(d.slice(5, 7))}/${d.slice(0, 4)}`;
     const signer = (action) => [...(sheet.history || [])].reverse().find((h) => h.action === action);
     const signed = (h) => (h ? `${h.by} – ${shortDate(h.at.slice(0, 10))}` : '');
-    const box = (v, s, span) => [{ v, s }, ...Array(span - 1).fill({ s })];
+    const widths = [5, 12, 10, 34, 11, 11, 13, 14, 28];
+    const header = sheetHeader(`كشف مواصلات الموظف – ${name}`, widths);
 
-    const rows = [[{ v: 'Save Youth Future Society\nجمعية إنقاذ المستقبل الشبابي', s: 15 }], [], [], [], [],
-      box(`كشف مواصلات الموظف – ${monthName}`, 10, 9),
-      box(`مشروع ${PROJECT}`, 11, 9),
-      [...box('اسم الموظف', 12, 2), ...box(sheet.staffName, 13, 3), ...box('الشهر', 12, 2), ...box(monthName, 13, 2)],
+    const rows = [...header.rows,
+      [...box('اسم الموظف', 12, 2), ...box(sheet.staffName, 13, 3), ...box('الشهر', 12, 2), ...box(name, 13, 2)],
       [...box('المسمى الوظيفي', 12, 2), ...box(`ميسّر جلسات – الفرقة ${sheet.team || ''}`, 13, 3), ...box('العملة', 12, 2), ...box('دولار أمريكي (USD)', 13, 2)],
       [...box('المشروع', 12, 2), ...box(PROJECT, 13, 3), ...box('الفترة', 12, 2), ...box(`1/${Number(month)}/${year} – ${lastDay}/${Number(month)}/${year}`, 13, 2)],
       [], [],
@@ -183,7 +183,7 @@ app.http('exportTransport', {
     ]));
     if (!trips.length) rows.push([...box('لا توجد رحلات', 5, 6), { v: 0, s: 6 }, { s: 5 }, { s: 5 }]);
     const last = rows.length;
-    rows.push([...box('الإجمالي', 7, 6), { f: `SUM(G${first}:G${last})`, v: sheet.total || 0, s: 8 }, { s: 7 }, { s: 7 }]);
+    rows.push([...box('الإجمالي', 7, 6), { f: `SUM(G${first}:G${last})`, v: sheet.total || 0, s: 8 }, ...box(`الحد الشهري: ${MONTHLY_LIMIT}$`, 7, 2)]);
     rows.push([], [
       ...box('توقيع الموظف', 12, 3), ...box('مراجعة منسق المشروع', 12, 3), ...box('اعتماد مديرة المشروع', 12, 3)
     ], [
@@ -192,26 +192,20 @@ app.http('exportTransport', {
 
     const totalRow = last + 1;
     const span = (r, from, to) => `${from}${r}:${to}${r}`;
-    const merges = ['A1:I5', 'A6:I6', 'A7:I7'];
+    const merges = [...header.merges];
     for (const r of [8, 9, 10]) merges.push(span(r, 'A', 'B'), span(r, 'C', 'E'), span(r, 'F', 'G'), span(r, 'H', 'I'));
     if (!trips.length) merges.push(span(first, 'A', 'F'));
-    merges.push(span(totalRow, 'A', 'F'));
+    merges.push(span(totalRow, 'A', 'F'), span(totalRow, 'H', 'I'));
     for (const r of [totalRow + 2, totalRow + 3]) merges.push(span(r, 'A', 'C'), span(r, 'D', 'F'), span(r, 'G', 'I'));
     merges.push(span(totalRow + 5, 'A', 'I'));
 
-    let png = null;
-    try {
-      png = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'logo.png'));
-    } catch {
-      png = null; // the sheet still works without the logo
-    }
     const file = buildXlsx({
       name: `مواصلات ${sheet.month}`,
       rows,
-      widths: [5, 12, 10, 34, 11, 11, 13, 14, 28],
-      heights: { 1: 22, 2: 22, 3: 22, 4: 22, 5: 22, 6: 28, 7: 24, 8: 22, 9: 22, 10: 22, 13: 30, [totalRow + 3]: 30 },
+      widths,
+      heights: { ...header.heights, 8: 22, 9: 22, 10: 22, 13: 30, [totalRow + 3]: 30 },
       merges,
-      image: png && { png, col: 3, row: 0, width: 96, height: 96, offsetX: 205, offsetY: 4 }
+      image: header.image
     });
     const fileName = `transport-${sheet.month}-team${sheet.team || ''}.xlsx`;
     return {
