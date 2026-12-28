@@ -219,3 +219,19 @@ textarea {
 .trip-table tfoot td { background: #f3eed6; font-weight: 700; border-bottom: 0; }
 .row-actions a.btn-link { color: var(--brand); text-decoration: none; font-size: 14px; }
 #tripForm { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+/* 13. Monthly report */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 10px; margin-bottom: 10px; }
+.stat { background: #f1f5fb; border-radius: 12px; padding: 12px; text-align: center; }
+.stat strong { display: block; font-size: 22px; color: var(--brand); }
+.stat span { color: var(--muted); font-size: 13px; }
+#reportBody h2 { font-size: 17px; margin: 20px 0 8px; }
+.bar-row { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; align-items: center; margin-bottom: 8px; font-size: 14px; }
+.bar { height: 12px; background: #eef1f6; border-radius: 6px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--brand); border-radius: 6px; }
+.bar-value { grid-column: 2; color: var(--muted); font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips .chip { margin: 0; }
+.muted-row td { color: var(--muted); }
+#reportExcel { margin-top: 16px; text-align: center; text-decoration: none; }
+#reportBody .trip-table .chip { margin: 0; white-space: nowrap; font-size: 12px; }
