@@ -231,6 +231,11 @@ textarea {
 .bar span { display: block; height: 100%; background: var(--brand); border-radius: 6px; }
 .bar-value { grid-column: 2; color: var(--muted); font-size: 13px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* 14. Monthly allowance */
+.allowance { display: grid; gap: 6px; margin: 10px 0; font-size: 14px; }
+.allowance .bar span { background: var(--ok); }
+.allowance.full .bar span { background: var(--bad); }
 .chips .chip { margin: 0; }
 .muted-row td { color: var(--muted); }
 #reportExcel { margin-top: 16px; text-align: center; text-decoration: none; }
