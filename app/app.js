@@ -66,7 +66,8 @@ async function start() {
   // Show what this role may use
   $('appView').hidden = false;
   $('formCard').hidden = me.role !== 'staff';
-  $('tabs').hidden = me.role === 'staff';
+  $('tabs').hidden = false;
+  $('usersTabBtn').hidden = me.role === 'staff';
   $('userFormCard').hidden = me.role !== 'manager';
   $('listTitle').textContent = me.role === 'staff' ? 'أنشطة الفرقة ' + me.team : 'كل الأنشطة';
 
