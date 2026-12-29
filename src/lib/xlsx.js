@@ -15,6 +15,10 @@ function crc32(buffer) {
 }
 
 function zip(files) {
+  // File date and time in the old MS-DOS format that ZIP uses
+  const now = new Date();
+  const dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | Math.floor(now.getSeconds() / 2);
+  const dosDate = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
   const parts = [];
   const central = [];
   let offset = 0;
@@ -26,6 +30,8 @@ function zip(files) {
     local.writeUInt32LE(0x04034b50, 0);
     local.writeUInt16LE(20, 4);
     local.writeUInt16LE(0x0800, 6); // file names are UTF-8
+    local.writeUInt16LE(dosTime, 10);
+    local.writeUInt16LE(dosDate, 12);
     local.writeUInt32LE(crc, 14);
     local.writeUInt32LE(data.length, 18);
     local.writeUInt32LE(data.length, 22);
@@ -37,6 +43,8 @@ function zip(files) {
     entry.writeUInt16LE(20, 4);
     entry.writeUInt16LE(20, 6);
     entry.writeUInt16LE(0x0800, 8);
+    entry.writeUInt16LE(dosTime, 12);
+    entry.writeUInt16LE(dosDate, 14);
     entry.writeUInt32LE(crc, 16);
     entry.writeUInt32LE(data.length, 20);
     entry.writeUInt32LE(data.length, 24);
@@ -160,4 +168,4 @@ function buildXlsx(sheet) {
   });
 }
 
-module.exports = { buildXlsx };
+module.exports = { buildXlsx, zip };

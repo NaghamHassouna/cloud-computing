@@ -24,6 +24,11 @@
   </header>
 
   <main class="page">
+    <div id="offlineBar" class="offline-bar" hidden>أنت غير متصل بالإنترنت. يمكنك تسجيل أنشطة جديدة، وستُرسل تلقائياً عند عودة الاتصال.</div>
+    <div id="outbox" class="outbox" hidden>
+      <span id="outboxText"></span>
+      <button type="button" id="syncBtn" class="btn-small">إرسال الآن</button>
+    </div>
     <p id="loading" class="muted">جارٍ التحميل…</p>
 
     <!-- 1. Not signed in -->
@@ -84,6 +89,10 @@
               </div>
               <p class="total">المجموع: <strong id="total">0</strong></p>
             </fieldset>
+            <label for="photoInput">صور النشاط (حتى 5، اختياري)</label>
+            <input id="photoInput" type="file" accept="image/*" multiple>
+            <p class="hint">تُصغَّر الصور على الجهاز قبل الرفع وتُحذف منها بيانات الموقع. تجنّب تصوير وجوه الأطفال بوضوح.</p>
+            <div id="photoPreview" class="photo-grid"></div>
             <label for="notes">ملاحظات (اختياري)</label>
             <textarea id="notes" name="notes" maxlength="1000" rows="3"></textarea>
             <button class="btn btn-primary btn-block" type="submit" id="saveBtn">حفظ النشاط</button>
@@ -109,6 +118,7 @@
           </ul>
         </section>
       </div>
+
       <div id="transportTab" class="tab-panel" hidden>
         <section class="card">
           <div class="list-head">
@@ -130,14 +140,15 @@
             <div class="count-grid time-grid">
               <label>وقت الذهاب<input id="tDeparture" type="time" required></label>
               <label>وقت العودة<input id="tReturn" type="time" required></label>
-              <label>التكلفة ($)<input id="tCost" type="number" min="0" max="500" step="0.25" inputmode="decimal" required></label>
+              <label>التكلفة ($)<input id="tCost" type="number" min="0" max="40" step="0.25" inputmode="decimal" required></label>
             </div>
             <button class="btn btn-primary btn-block" type="submit" id="tripSaveBtn">إضافة الرحلة</button>
           </form>
           <p id="tMessage" class="message" hidden></p>
         </section>
       </div>
-            <div id="reportTab" class="tab-panel" hidden>
+
+      <div id="reportTab" class="tab-panel" hidden>
         <section class="card">
           <div class="list-head">
             <h1>التقرير الشهري</h1>
@@ -146,8 +157,16 @@
           <p class="muted">ملخص أنشطة كل الفرق وتكلفة المواصلات، يُحسب مباشرة من البيانات في السحابة.</p>
           <div id="reportBody"><p class="muted">جارٍ التحميل…</p></div>
           <a id="reportExcel" class="btn btn-secondary btn-block" href="#">تنزيل التقرير Excel ⬇</a>
+          <div class="photo-export">
+            <h2>صور الشهر للممولين</h2>
+            <p class="muted">صور الأنشطة المعتمدة فقط، مرتبة في مجلدات حسب الفرقة ثم النشاط، جاهزة لسحبها إلى مجلد Drive.</p>
+            <select id="rTeam" aria-label="الفرقة"><option value="">كل الفرق</option></select>
+            <button type="button" id="photosZip" class="btn btn-secondary btn-block">تنزيل صور الشهر (ZIP) ⬇</button>
+            <p id="zipMessage" class="message" hidden></p>
+          </div>
         </section>
       </div>
+
       <div id="usersTab" class="tab-panel" hidden>
         <section id="userFormCard" class="card" hidden>
           <h1>إضافة ميسّر أو منسق</h1>
@@ -187,5 +206,7 @@
   <script src="/app.js"></script>
   <script src="/transport.js"></script>
   <script src="/report.js"></script>
+  <script src="/photos.js"></script>
+  <script src="/offline.js"></script>
 </body>
 </html>

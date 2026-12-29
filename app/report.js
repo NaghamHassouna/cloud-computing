@@ -50,7 +50,36 @@ async function loadReport() {
     </div>`;
 }
 
+// Download the month's approved photos as one ZIP (all teams, or one team)
+async function downloadPhotos() {
+  const button = $('photosZip');
+  const params = new URLSearchParams({ month: $('rMonth').value });
+  if ($('rTeam').value) params.set('team', $('rTeam').value);
+  button.disabled = true;
+  showMessage($('zipMessage'), 'جارٍ تجهيز الصور…', 'success');
+  try {
+    const response = await fetch('/api/reports/photos?' + params);
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      const reasons = { 404: 'لا توجد صور لأنشطة معتمدة في هذا الاختيار.', 413: 'الصور كثيرة على ملف واحد. اختر فرقة واحدة.' };
+      throw new Error(reasons[response.status] || data.error || 'HTTP ' + response.status);
+    }
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(await response.blob());
+    link.download = `photos-${params.get('month')}${params.get('team') ? '-team' + params.get('team') : ''}.zip`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+    $('zipMessage').hidden = true;
+  } catch (error) {
+    showMessage($('zipMessage'), error.message, 'error');
+  } finally {
+    button.disabled = false;
+  }
+}
+
 function setupReport() {
+  for (let i = 1; i <= 15; i++) $('rTeam').add(new Option('الفرقة ' + i, i));
+  $('photosZip').addEventListener('click', downloadPhotos);
   $('rMonth').value = thisMonth();
   $('rMonth').addEventListener('change', loadReport);
   document.querySelector('[data-tab="reportTab"]').addEventListener('click', loadReport);

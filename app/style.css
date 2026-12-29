@@ -1,7 +1,7 @@
 /* 1. Colors and sizes in one place */
 :root {
-  --brand: #003a78;
-  --brand-dark: #002b5a;
+  --brand: #01458e;
+  --brand-dark: #013466;
   --brand-light: #e8eff8;
   --gold: #c1ab45;
   --crimson: #9e293c;
@@ -65,8 +65,8 @@ h1 { font-size: 24px; margin: 0 0 6px; }
   margin-bottom: 8px;
   border-radius: 10px;
   background: var(--brand-light);
-  border-inline-start: 4px solid var(--gold);
 }
+.features li { border-inline-start: 4px solid var(--gold); }
 .features strong { color: var(--brand); }
 
 /* 6. Buttons */
@@ -87,7 +87,6 @@ h1 { font-size: 24px; margin: 0 0 6px; }
 .btn-block { display: block; width: 100%; }
 
 .footer-note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; }
-
 
 /* 7. Forms */
 h2 { font-size: 19px; margin: 0 0 12px; }
@@ -127,10 +126,10 @@ form .btn { margin-top: 20px; }
 }
 .chip-draft { color: var(--muted); }
 .chip-submitted { color: var(--warn); }
+.chip-reviewed { color: var(--brand); }
 .chip-approved { color: var(--ok); }
 .chip-returned { color: var(--bad); }
 .error { padding: 10px 12px; border-radius: 10px; }
-
 
 /* 9. Signed-in user, tabs and staff list */
 [hidden] { display: none !important; }
@@ -165,7 +164,6 @@ select {
 .user-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .btn-link { background: none; border: 0; font: inherit; cursor: pointer; padding: 8px; }
 .btn-link.danger { color: var(--bad); font-weight: 500; }
-
 
 /* 10. Activity types, counts and row actions */
 textarea {
@@ -204,7 +202,6 @@ textarea {
 .history { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .history summary { cursor: pointer; }
 .history ol { margin: 6px 0 0; padding-inline-start: 20px; }
-.chip-reviewed { color: var(--brand); }
 
 /* 12. Transport sheet */
 .list-head input[type="month"] { width: auto; min-height: 40px; padding: 6px 10px; }
@@ -231,12 +228,26 @@ textarea {
 .bar span { display: block; height: 100%; background: var(--brand); border-radius: 6px; }
 .bar-value { grid-column: 2; color: var(--muted); font-size: 13px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips .chip { margin: 0; }
+.muted-row td { color: var(--muted); }
+#reportExcel { margin-top: 16px; text-align: center; text-decoration: none; }
+#reportBody .trip-table .chip { margin: 0; white-space: nowrap; font-size: 12px; }
 
 /* 14. Monthly allowance */
 .allowance { display: grid; gap: 6px; margin: 10px 0; font-size: 14px; }
 .allowance .bar span { background: var(--ok); }
 .allowance.full .bar span { background: var(--bad); }
-.chips .chip { margin: 0; }
-.muted-row td { color: var(--muted); }
-#reportExcel { margin-top: 16px; text-align: center; text-decoration: none; }
-#reportBody .trip-table .chip { margin: 0; white-space: nowrap; font-size: 12px; }
+
+/* 15. Photos and offline */
+.hint { margin: 4px 0 8px; font-size: 13px; color: var(--muted); }
+.photo-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.photo { position: relative; width: 84px; height: 84px; }
+.photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); display: block; }
+.photo-x { position: absolute; top: -6px; inset-inline-start: -6px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--bad); color: #fff; font-size: 12px; cursor: pointer; }
+.message.warning { background: #fdf3dc; color: #8a5a00; }
+.offline-bar { background: #fdf3dc; color: #8a5a00; border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; }
+.outbox { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #e8f0fa; color: var(--brand); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; }
+.outbox .btn-small { white-space: nowrap; }
+.photo-export { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.photo-export h2 { font-size: 17px; margin: 0 0 6px; }
+.photo-export select { margin: 8px 0; }

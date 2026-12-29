@@ -15,7 +15,7 @@ async function buildReport(month) {
   const range = [{ name: '@start', value: month + '-01' }, { name: '@end', value: month + '-31' }];
   const activitiesContainer = await getContainer('activities');
   const { resources: found } = await activitiesContainer.items.query({
-    query: 'SELECT c.type, c.date, c.female, c.male, c.children, c.status, c.team FROM c WHERE c.date >= @start AND c.date <= @end',
+    query: 'SELECT c.type, c.date, c.female, c.male, c.children, c.status, c.team, ARRAY_LENGTH(c.photos) AS photos FROM c WHERE c.date >= @start AND c.date <= @end',
     parameters: range
   }).fetchAll();
   const activities = found.filter((a) => typeof a.date === 'string' && a.date.startsWith(month));
@@ -48,6 +48,7 @@ async function buildReport(month) {
       approved: list.filter((a) => a.status === 'approved').length,
       people: sum(list, people),
       children: sum(list, (a) => a.children || 0),
+      photos: sum(list, (a) => a.photos || 0),
       transport: round(sum(teamSheets, (s) => s.total || 0)),
       transportStatus: behind || null
     };
@@ -64,6 +65,7 @@ async function buildReport(month) {
       total: sum(activities, people),
       approvedTotal: sum(approved, people)
     },
+    photos: sum(activities, (a) => a.photos || 0),
     byType,
     byStatus,
     transport: {
@@ -126,6 +128,7 @@ app.http('monthlyReportExcel', {
       line('ذكور', r.attendance.male),
       line('منهم أطفال', r.attendance.children),
       line('الحضور في الأنشطة المعتمدة', r.attendance.approvedTotal),
+      line('عدد الصور المرفقة', r.photos),
       ...r.byType.map((t) => line(`${t.label} (عدد / حضور)`, `${t.count} / ${t.people}`)),
       line('عدد كشوف المواصلات', r.transport.sheets),
       line('عدد رحلات المواصلات', r.transport.trips),
@@ -163,5 +166,49 @@ app.http('monthlyReportExcel', {
         'Content-Disposition': `attachment; filename="monthly-report-${month}.xlsx"`
       }
     };
+  }
+});
+
+// GET /api/reports/photos?month=2026-12&team=3 : the approved activities' photos as one ZIP, in folders
+// by team and activity, ready to drag into the donors' Drive folder. Only approved activities are included.
+const { zip } = require('../lib/xlsx');
+const { getPhotoContainer } = require('../lib/photos');
+const MAX_ZIP_BYTES = 150 * 1024 * 1024; // keeps the file well inside the app's 512 MB of memory
+
+app.http('monthlyPhotos', {
+  methods: ['GET'],
+  authLevel: 'anonymous',
+  route: 'api/reports/photos',
+  handler: async (request) => {
+    const { month, error } = await reviewer(request);
+    if (error) return error;
+    const teamText = request.query.get('team');
+    const team = teamText ? Number(teamText) : null;
+    if (teamText && !(Number.isInteger(team) && team >= 1 && team <= TEAMS)) return { status: 400, jsonBody: { error: 'team must be 1 to 15' } };
+
+    const container = await getContainer('activities');
+    const { resources } = await container.items.query({
+      query: 'SELECT c.id, c.title, c.date, c.team, c.photos FROM c WHERE c.status = @status AND c.date >= @start AND c.date <= @end',
+      parameters: [{ name: '@status', value: 'approved' }, { name: '@start', value: month + '-01' }, { name: '@end', value: month + '-31' }]
+    }).fetchAll();
+    const chosen = resources.filter((a) => a.date && a.date.startsWith(month) && (a.photos || []).length && (!team || a.team === team));
+    if (!chosen.length) return { status: 404, jsonBody: { error: 'No approved activities with photos for this choice' } };
+
+    const clean = (text) => String(text).replace(/[\\/:*?"<>|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+    const root = `صور ${monthName(month)}`;
+    const photos = await getPhotoContainer();
+    const files = {};
+    let total = 0;
+    for (const a of chosen.sort((x, y) => x.team - y.team || x.date.localeCompare(y.date))) {
+      const folder = `${root}/الفرقة ${a.team}/${a.date} - ${clean(a.title)}`;
+      for (const [i, p] of a.photos.entries()) {
+        const data = await photos.getBlockBlobClient(p.name).downloadToBuffer();
+        total += data.length;
+        if (total > MAX_ZIP_BYTES) return { status: 413, jsonBody: { error: 'Too many photos for one file; choose one team' } };
+        files[`${folder}/${i + 1}.jpg`] = data;
+      }
+    }
+    const name = `photos-${month}${team ? '-team' + team : ''}.zip`;
+    return { status: 200, body: zip(files), headers: { 'Content-Type': 'application/zip', 'Content-Disposition': `attachment; filename="${name}"` } };
   }
 });

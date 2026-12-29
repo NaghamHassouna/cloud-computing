@@ -1,6 +1,6 @@
 // Arabic names shown on screen
 const STATUS = { draft: 'مسودة', submitted: 'بانتظار مراجعة المنسق', reviewed: 'بانتظار اعتماد المديرة', approved: 'معتمد', returned: 'مُرجَع للتعديل' };
-const ACTION = { created: 'أنشأ النشاط', edited: 'عدّل النشاط', submit: 'أرسله للمراجعة', review: 'راجعه', approve: 'اعتمده', return: 'أرجعه للتعديل' };
+const ACTION = { created: 'أنشأ النشاط', edited: 'عدّل النشاط', submit: 'أرسله للمراجعة', review: 'راجعه', approve: 'اعتمده', return: 'أرجعه للتعديل', photo: 'أضاف صورة' };
 const ROLE = { staff: 'ميسّر جلسات', coordinator: 'منسق المشروع', manager: 'مديرة المشروع' };
 const TYPE = { session: 'Formal session', rapid: 'Rapid session', training: 'تدريب' };
 
@@ -41,15 +41,19 @@ async function api(path, options = {}) {
 async function start() {
   try {
     me = await api('/api/me');
+    rememberMe(me); // kept on the phone so the app still opens without internet (offline.js)
   } catch (error) {
-    $('loading').hidden = true;
-    if (error.status === 401) {
-      $('loginView').hidden = false;
-    } else {
-      $('loading').hidden = false;
-      $('loading').textContent = 'تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة.';
+    me = !error.status ? cachedMe() : null;
+    if (!me) {
+      $('loading').hidden = true;
+      if (error.status === 401) {
+        $('loginView').hidden = false;
+      } else {
+        $('loading').hidden = false;
+        $('loading').textContent = 'تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة.';
+      }
+      return;
     }
-    return;
   }
 
   $('loading').hidden = true;
@@ -86,9 +90,17 @@ async function loadActivities() {
   const list = $('activityList');
   try {
     activities = await api('/api/activities');
+    rememberActivities(activities);
     renderActivities();
   } catch (error) {
-    list.innerHTML = '<li class="error">تعذّر تحميل الأنشطة.</li>';
+    // Without internet, show the last list this phone saw
+    const saved = !error.status && cachedActivities();
+    if (saved) {
+      activities = saved;
+      renderActivities();
+    } else {
+      list.innerHTML = '<li class="error">تعذّر تحميل الأنشطة.</li>';
+    }
   }
 }
 
@@ -146,6 +158,7 @@ function renderActivities() {
       <div class="activity-meta">${safe(a.date)} · ${safe(a.location)}${a.place ? ' · ' + safe(a.place) : ''}${a.team ? ' · الفرقة ' + safe(a.team) : ''}${me.role !== 'staff' && a.createdByName ? ' · ' + safe(a.createdByName) : ''}</div>
       <div class="activity-meta">الحضور: ${total} (إناث ${a.female || 0}، ذكور ${a.male || 0}، أطفال ${a.children || 0})</div>
       ${a.status === 'returned' && a.reviewNote ? `<div class="review-note">ملاحظة المراجعة: ${safe(a.reviewNote)}</div>` : ''}
+      ${photoStrip(a)}
       ${stepButtons(a)}
       ${historyList(a)}
     </li>`;
@@ -183,6 +196,7 @@ function resetForm() {
   $('formTitle').textContent = 'نشاط جديد';
   $('saveBtn').textContent = 'حفظ النشاط';
   $('cancelEdit').hidden = true;
+  clearPendingPhotos(0);
   refreshForm();
 }
 
@@ -199,6 +213,7 @@ function startEdit(activity) {
   $('formTitle').textContent = 'تعديل النشاط';
   $('saveBtn').textContent = 'حفظ التعديل';
   $('cancelEdit').hidden = false;
+  clearPendingPhotos((activity.photos || []).length);
   refreshForm();
   $('formCard').scrollIntoView({ behavior: 'smooth' });
 }
@@ -218,23 +233,31 @@ function setupActivityForm() {
     }
     $('saveBtn').disabled = true;
     try {
+      let saved;
       if (editingId) {
-        await api('/api/activities/' + encodeURIComponent(editingId), { method: 'PUT', body: JSON.stringify(data) });
-        showMessage($('message'), 'تم حفظ التعديل ✓', 'success');
+        saved = await api('/api/activities/' + encodeURIComponent(editingId), { method: 'PUT', body: JSON.stringify(data) });
       } else {
-        await api('/api/activities', { method: 'POST', body: JSON.stringify(data) });
-        showMessage($('message'), 'تم حفظ النشاط في السحابة ✓', 'success');
+        saved = await api('/api/activities', { method: 'POST', body: JSON.stringify(data) });
       }
+      const photoError = await uploadPendingPhotos(saved.id); // photos.js
+      showMessage($('message'), photoError ? 'حُفظ النشاط، لكن لم تُرفع كل الصور: ' + photoError : (editingId ? 'تم حفظ التعديل ✓' : 'تم حفظ النشاط في السحابة ✓'), photoError ? 'error' : 'success');
       resetForm();
       loadActivities();
     } catch (error) {
-      showMessage($('message'), 'لم يتم الحفظ: ' + error.message, 'error');
+      if (!error.status && !editingId) {
+        // No internet: keep the new activity on the phone and send it later (offline.js)
+        const kept = queueActivity(data, takePendingPhotos());
+        showMessage($('message'), kept, 'warning');
+        resetForm();
+      } else {
+        showMessage($('message'), 'لم يتم الحفظ: ' + error.message, 'error');
+      }
     } finally {
       $('saveBtn').disabled = false;
     }
   });
 
-  // One listener for the edit, review and delete buttons in the list
+  // One listener for the edit and delete buttons in the list
   $('activityList').addEventListener('click', async (event) => {
     const editButton = event.target.closest('button[data-edit]');
     const deleteButton = event.target.closest('button[data-delete]');
@@ -344,4 +367,5 @@ function setupTabs() {
   });
 }
 
-start();
+// Start once every script (photos.js, offline.js...) has loaded
+document.addEventListener('DOMContentLoaded', start);

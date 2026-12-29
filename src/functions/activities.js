@@ -2,6 +2,7 @@ const { app } = require('@azure/functions');
 const crypto = require('crypto');
 const { getContainer, readItem } = require('../lib/db');
 const { getUser, notSignedIn, forbidden } = require('../lib/auth');
+const { deletePhotos } = require('../lib/photos');
 
 const TYPES = ['session', 'rapid', 'training'];
 const EDITABLE = ['draft', 'returned'];
@@ -60,7 +61,7 @@ app.http('listActivities', {
     if (!user) return notSignedIn;
     if (!user.role) return forbidden;
 
-        const fields = 'c.id, c.type, c.title, c.date, c.location, c.place, c.female, c.male, c.children, c.status, c.team, c.createdByName, c.reviewNote, c.history';
+    const fields = 'c.id, c.type, c.title, c.date, c.location, c.place, c.female, c.male, c.children, c.status, c.team, c.createdByName, c.reviewNote, c.history, c.photos';
     const query = user.role === 'staff'
       ? { query: `SELECT ${fields} FROM c WHERE c.team = @team ORDER BY c.date DESC`, parameters: [{ name: '@team', value: user.team }] }
       : { query: `SELECT ${fields} FROM c ORDER BY c.date DESC` };
@@ -174,6 +175,12 @@ app.http('deleteActivity', {
 
     const container = await getContainer('activities');
     await container.item(existing.id, existing.id).delete();
+    // Remove its photos too; the activity is already gone, so a failure here only leaves unused files
+    try {
+      await deletePhotos((existing.photos || []).map((p) => p.name));
+    } catch {
+      // ignore
+    }
     return { status: 204 };
   }
 });
